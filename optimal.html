@@ -1,0 +1,4512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="theme-color" content="#0a0a0c" />
+<title>Optimal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  /* ============================================================
+     OPTIMAL — DESIGN SYSTEM
+     Refined dark, monochrome, glass.
+     Apple-grade material. Private command center.
+     ============================================================ */
+
+  :root {
+    /* ---------- Surfaces (Z-stack) ---------- */
+    --bg-void:     #030305;
+    --bg-base:     #08080b;
+    --bg-deep:     #0d0d11;
+
+    --rise-1: rgba(255,255,255,0.022);
+    --rise-2: rgba(255,255,255,0.040);
+    --rise-3: rgba(255,255,255,0.072);
+    --rise-4: rgba(255,255,255,0.10);
+    --pressed: rgba(255,255,255,0.13);
+
+    --line-1: rgba(255,255,255,0.055);
+    --line-2: rgba(255,255,255,0.10);
+    --line-3: rgba(255,255,255,0.16);
+
+    --inset-soft:   inset 0 1px 0 rgba(255,255,255,0.045);
+    --inset-bright: inset 0 1px 0 rgba(255,255,255,0.085);
+
+    /* ---------- Text tiers ---------- */
+    --t-1: rgba(248,249,252,0.96);
+    --t-2: rgba(248,249,252,0.66);
+    --t-3: rgba(248,249,252,0.42);
+    --t-4: rgba(248,249,252,0.24);
+    --t-5: rgba(248,249,252,0.12);
+
+    /* ---------- Accents (whisper, near-monochrome) ---------- */
+    --good:      #e8f0e6;
+    --good-soft: rgba(232,240,230,0.07);
+    --good-line: rgba(232,240,230,0.20);
+
+    --warn:      #f1e6d0;
+    --warn-soft: rgba(241,230,208,0.07);
+    --warn-line: rgba(241,230,208,0.18);
+
+    --bad:       #f0d4cf;
+    --bad-soft:  rgba(240,212,207,0.08);
+    --bad-line:  rgba(240,212,207,0.20);
+
+    /* ---------- The REC red — used ONLY for daily-video state ---------- */
+    --rec:       #ff5e6c;
+    --rec-soft:  rgba(255,94,108,0.08);
+    --rec-line:  rgba(255,94,108,0.32);
+    --rec-glow:  0 0 0 6px rgba(255,94,108,0.04), 0 0 24px rgba(255,94,108,0.20);
+
+    /* ---------- Typography ---------- Apple-native stack */
+    /* Serif: New York on iOS/macOS Safari → Instrument Serif elsewhere */
+    --serif: 'New York', 'NewYork', ui-serif, 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+    /* Sans: SF Pro on Apple devices, system fallbacks elsewhere */
+    --sans:  -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, 'Helvetica Neue', 'Inter', sans-serif;
+    /* Mono: SF Mono first on Apple devices */
+    --mono:  ui-monospace, 'SF Mono', 'SFMono-Regular', 'JetBrains Mono', Menlo, monospace;
+
+    /* ---------- Radii ---------- */
+    --r-1: 12px;
+    --r-2: 18px;
+    --r-3: 24px;
+    --r-4: 32px;
+
+    /* ---------- Motion ---------- */
+    --spring:    cubic-bezier(0.32, 0.72, 0.16, 1);
+    --ease:      cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-soft: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* ---------- Shadow ---------- */
+    --shadow-card:  0 1px 1px rgba(0,0,0,0.5), 0 8px 28px rgba(0,0,0,0.30);
+    --shadow-float: 0 2px 6px rgba(0,0,0,0.55), 0 18px 50px rgba(0,0,0,0.45);
+    --shadow-rec:   0 1px 2px rgba(0,0,0,0.4), 0 12px 36px rgba(0,0,0,0.35);
+
+    /* ---------- Layout ---------- */
+    --safe-top:    env(safe-area-inset-top);
+    --safe-bottom: env(safe-area-inset-bottom);
+    --nav-h: 78px;
+    --app-w: 460px;
+  }
+
+  /* ============================================================
+     BASE
+     ============================================================ */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+  html, body { margin: 0; padding: 0; }
+  html { background: var(--bg-void); scroll-behavior: smooth; }
+  body {
+    font-family: var(--sans);
+    background: var(--bg-void);
+    color: var(--t-1);
+    min-height: 100vh;
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    letter-spacing: -0.011em;
+    overscroll-behavior-y: contain;
+    font-feature-settings: "ss01", "cv11", "cv02";
+  }
+  ::selection { background: rgba(255,255,255,0.18); color: var(--t-1); }
+
+  /* ============================================================
+     ATMOSPHERIC BACKGROUND (3 layers)
+     ============================================================ */
+  /* Layer 1 — base color and large radial spotlights */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(1100px 700px at 18% -8%,  rgba(255,255,255,0.045), transparent 55%),
+      radial-gradient(900px  650px at 105% 12%, rgba(255,255,255,0.025), transparent 55%),
+      radial-gradient(700px  500px at 50% 120%, rgba(255,255,255,0.030), transparent 60%),
+      linear-gradient(180deg, #0a0a0e 0%, #06060a 60%, #040406 100%);
+    z-index: -3;
+  }
+  /* Layer 2 — subtle ambient orb that drifts (kept very faint) */
+  body > .ambient {
+    position: fixed;
+    top: -10%; left: -15%;
+    width: 80vw; height: 80vw;
+    max-width: 720px; max-height: 720px;
+    background: radial-gradient(closest-side, rgba(255,255,255,0.05), transparent 70%);
+    filter: blur(28px);
+    z-index: -2;
+    animation: ambient 28s linear infinite;
+    pointer-events: none;
+  }
+  @keyframes ambient {
+    0%   { transform: translate(0,0); }
+    50%  { transform: translate(8vw, 6vh); }
+    100% { transform: translate(0,0); }
+  }
+  /* Layer 3 — fine grain */
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.32;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.045 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  }
+
+  /* ============================================================
+     APP SHELL
+     ============================================================ */
+  #app {
+    max-width: var(--app-w);
+    margin: 0 auto;
+    padding: calc(var(--safe-top) + 16px) 18px calc(var(--nav-h) + var(--safe-bottom) + 96px);
+    position: relative;
+  }
+
+  /* ============================================================
+     UTILITY
+     ============================================================ */
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--t-3);
+  }
+  .num-tabular { font-variant-numeric: tabular-nums; }
+
+  /* ============================================================
+     TOP BAR
+     ============================================================ */
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 26px;
+    height: 36px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .logo-mark {
+    width: 32px; height: 32px;
+    border-radius: 9px;
+    background: linear-gradient(140deg, rgba(255,255,255,0.10), rgba(255,255,255,0.018));
+    border: 0.5px solid var(--line-3);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    box-shadow: var(--inset-bright), 0 1px 2px rgba(0,0,0,0.4);
+    transition: transform 220ms var(--spring);
+  }
+  .logo-mark:active { transform: scale(0.94); }
+  .logo-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    padding: 2px;
+  }
+  .logo-mark.has-logo {
+    background: var(--bg-void);
+    border-color: var(--line-2);
+  }
+  .logo-mark .placeholder,
+  .logo-mark .logo-svg {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    place-items: center;
+  }
+  .logo-mark .logo-svg svg {
+    width: 80%;
+    height: 80%;
+    display: block;
+  }
+  .logo-mark .placeholder {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--t-1);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .wordmark {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 23px;
+    line-height: 1;
+    letter-spacing: -0.005em;
+    color: var(--t-1);
+  }
+  .mode-chip {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--t-2);
+    padding: 7px 11px 6px;
+    border: 0.5px solid var(--line-2);
+    border-radius: 999px;
+    background: var(--rise-1);
+    backdrop-filter: blur(20px) saturate(140%);
+    -webkit-backdrop-filter: blur(20px) saturate(140%);
+    cursor: pointer;
+    transition: background 240ms var(--ease), transform 220ms var(--spring);
+  }
+  .mode-chip:active { background: var(--rise-3); transform: scale(0.96); }
+
+  .date-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 26px;
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.20em;
+    color: var(--t-3);
+  }
+  .date-row .day-num { color: var(--t-1); font-weight: 500; }
+
+  /* ============================================================
+     HERO MISSION
+     ============================================================ */
+  .mission { padding: 4px 2px 22px; }
+  .mission-label {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--t-3);
+    margin-bottom: 14px;
+  }
+  .mission-text {
+    font-family: var(--serif);
+    font-size: 34px;
+    line-height: 1.10;
+    letter-spacing: -0.022em;
+    color: var(--t-1);
+    outline: none;
+    cursor: text;
+    word-wrap: break-word;
+    font-feature-settings: "ss01";
+  }
+  .mission-text:empty::before {
+    content: attr(data-placeholder);
+    color: var(--t-4);
+  }
+  .mission-text[contenteditable]:focus { outline: none; }
+
+  .system-phrase {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 15px;
+    line-height: 1.35;
+    color: var(--t-2);
+    margin-top: 16px;
+    transition: opacity 480ms var(--ease);
+    letter-spacing: -0.005em;
+  }
+
+  /* ============================================================
+     PROOF STRIP — refined as command-deck panel
+     ============================================================ */
+  .proof-strip {
+    margin: 0 0 14px;
+    padding: 22px 22px 20px;
+    border-radius: var(--r-3);
+    background: var(--rise-1);
+    border: 0.5px solid var(--line-1);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    box-shadow: var(--inset-soft), var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+  }
+  /* subtle internal glow */
+  .proof-strip::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(220px 140px at 20% 0%, rgba(255,255,255,0.04), transparent 70%);
+    pointer-events: none;
+  }
+  .proof-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 18px;
+    position: relative;
+  }
+  .proof-pct-wrap { display: flex; flex-direction: column; gap: 6px; }
+  .proof-pct-label {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--t-3);
+  }
+  .proof-pct {
+    font-family: var(--serif);
+    font-size: 56px;
+    line-height: 0.92;
+    letter-spacing: -0.035em;
+    color: var(--t-1);
+    font-variant-numeric: tabular-nums;
+  }
+  .proof-pct .pct-sym {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 24px;
+    color: var(--t-3);
+    margin-left: 3px;
+  }
+  .proof-status {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--t-2);
+    text-align: right;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding-bottom: 6px;
+  }
+  .proof-bar {
+    height: 3px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+    position: relative;
+  }
+  .proof-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255,255,255,0.55), rgba(255,255,255,0.95));
+    border-radius: 999px;
+    transition: width 700ms var(--spring);
+    box-shadow: 0 0 12px rgba(255,255,255,0.18);
+    position: relative;
+    overflow: hidden;
+  }
+  .proof-bar-fill::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.45) 50%, transparent 100%);
+    transform: translateX(-100%);
+    animation: barShimmer 5.2s var(--ease) infinite 1.6s;
+  }
+  @keyframes barShimmer {
+    0%   { transform: translateX(-100%); }
+    32%  { transform: translateX(120%); }
+    100% { transform: translateX(120%); }
+  }
+  .proof-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    position: relative;
+  }
+  .proof-stat { text-align: left; }
+  .proof-stat-label {
+    font-family: var(--mono);
+    font-size: 8.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--t-3);
+    margin-bottom: 5px;
+  }
+  .proof-stat-value {
+    font-family: var(--serif);
+    font-size: 19px;
+    line-height: 1;
+    color: var(--t-1);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .proof-stat-value .of { color: var(--t-3); font-size: 14px; margin-left: 1px; }
+
+  /* ============================================================
+     REC CARD — Daily Raw Video (NEW prominent module)
+     ============================================================ */
+  .rec {
+    margin: 0 0 14px;
+    padding: 22px;
+    border-radius: var(--r-3);
+    background: var(--rise-1);
+    border: 0.5px solid var(--rec-line);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    box-shadow: var(--inset-soft), var(--shadow-rec);
+    position: relative;
+    overflow: hidden;
+    transition: border-color 320ms var(--ease), background 320ms var(--ease);
+  }
+  .rec::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(200px 160px at 100% 0%, rgba(255,94,108,0.06), transparent 70%);
+    pointer-events: none;
+    transition: opacity 400ms var(--ease);
+  }
+  .rec.rec--done {
+    border-color: var(--line-2);
+    background: var(--rise-1);
+  }
+  .rec.rec--done::before { opacity: 0; }
+
+  .rec-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    position: relative;
+  }
+  .rec-indicator {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--rec);
+    box-shadow: var(--rec-glow);
+    flex-shrink: 0;
+    animation: recPulse 1.6s var(--ease) infinite;
+  }
+  .rec.rec--done .rec-indicator {
+    background: var(--t-1);
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.06);
+    animation: none;
+  }
+  @keyframes recPulse {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50%      { transform: scale(1.18); opacity: 0.85; }
+  }
+  .rec-eyebrow {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--rec);
+    flex: 1;
+    transition: color 320ms var(--ease);
+  }
+  .rec.rec--done .rec-eyebrow { color: var(--t-3); }
+  .rec-badge {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--t-3);
+    padding: 4px 9px 3px;
+    border: 0.5px solid var(--line-2);
+    border-radius: 999px;
+    background: var(--rise-2);
+  }
+  .rec-title {
+    font-family: var(--serif);
+    font-size: 26px;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    color: var(--t-1);
+    margin-bottom: 6px;
+    position: relative;
+  }
+  .rec-meta {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--t-3);
+    margin-bottom: 16px;
+    position: relative;
+  }
+  .rec-input {
+    width: 100%;
+    background: rgba(0,0,0,0.28);
+    border: 0.5px solid var(--line-1);
+    border-radius: var(--r-1);
+    color: var(--t-1);
+    font-family: var(--sans);
+    font-size: 13.5px;
+    padding: 11px 13px;
+    outline: none;
+    margin-bottom: 12px;
+    transition: border-color 200ms var(--ease), background 200ms var(--ease);
+    position: relative;
+  }
+  .rec-input::placeholder { color: var(--t-4); }
+  .rec-input:focus { border-color: var(--line-3); background: rgba(0,0,0,0.36); }
+  .rec-action {
+    width: 100%;
+    background: var(--rec-soft);
+    border: 0.5px solid var(--rec-line);
+    color: var(--rec);
+    padding: 14px;
+    border-radius: var(--r-1);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 240ms var(--spring);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .rec-action:active { transform: scale(0.98); background: rgba(255,94,108,0.14); }
+  .rec.rec--done .rec-action {
+    background: var(--rise-2);
+    border-color: var(--line-2);
+    color: var(--t-2);
+  }
+  .rec.rec--done .rec-action:active { background: var(--rise-3); }
+  .rec-action svg { width: 14px; height: 14px; }
+
+  /* ============================================================
+     DAILY MISSION CARD
+     ============================================================ */
+  .daily-mission {
+    margin-bottom: 24px;
+    padding: 22px;
+    border-radius: var(--r-3);
+    background: var(--rise-1);
+    border: 0.5px solid var(--line-1);
+    backdrop-filter: blur(24px) saturate(150%);
+    -webkit-backdrop-filter: blur(24px) saturate(150%);
+    box-shadow: var(--inset-soft), var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+  }
+  .dm-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .dm-label {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--t-3);
+  }
+  .dm-suggest-btn {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--t-2);
+    background: var(--rise-2);
+    border: 0.5px solid var(--line-1);
+    border-radius: 999px;
+    padding: 6px 11px 5px;
+    cursor: pointer;
+    transition: all 220ms var(--spring);
+  }
+  .dm-suggest-btn:active { background: var(--rise-3); transform: scale(0.96); }
+  .dm-text {
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.28;
+    letter-spacing: -0.015em;
+    color: var(--t-1);
+    outline: none;
+    margin: 10px 0 18px;
+    min-height: 28px;
+  }
+  .dm-text:empty::before {
+    content: attr(data-placeholder);
+    color: var(--t-4);
+  }
+  .dm-actions { display: flex; gap: 8px; }
+  .dm-complete {
+    flex: 1;
+    background: var(--rise-2);
+    border: 0.5px solid var(--line-2);
+    color: var(--t-1);
+    padding: 13px;
+    border-radius: var(--r-1);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 240ms var(--spring);
+  }
+  .dm-complete:active { transform: scale(0.99); background: var(--rise-3); }
+  .dm-complete.done {
+    background: var(--rise-3);
+    border-color: var(--line-3);
+    color: var(--t-1);
+  }
+
+  /* ============================================================
+     STONE CARDS
+     ============================================================ */
+  .stones {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 8px;
+  }
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin: 18px 2px 14px;
+  }
+  .section-divider .eyebrow { color: var(--t-2); }
+  .section-divider .line {
+    flex: 1;
+    height: 0.5px;
+    background: var(--line-1);
+  }
+  .stone {
+    border-radius: var(--r-3);
+    background: var(--rise-1);
+    border: 0.5px solid var(--line-1);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    overflow: hidden;
+    box-shadow: var(--inset-soft), 0 1px 1px rgba(0,0,0,0.35);
+    transition:
+      border-color 300ms var(--ease),
+      background 300ms var(--ease),
+      box-shadow 300ms var(--ease);
+  }
+  .stone.complete {
+    border-color: var(--line-2);
+    background: linear-gradient(180deg, var(--rise-2), var(--rise-1));
+  }
+  .stone.warn { border-color: var(--line-1); }
+  .stone.open {
+    box-shadow: var(--inset-bright), 0 4px 14px rgba(0,0,0,0.35);
+  }
+  .stone-head {
+    display: grid;
+    grid-template-columns: 28px 1fr auto;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    cursor: pointer;
+    transition: background 200ms var(--ease);
+  }
+  .stone-head:active { background: var(--rise-2); }
+  .stone-num {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 17px;
+    color: var(--t-3);
+    letter-spacing: 0;
+    line-height: 1;
+    text-align: left;
+    transition: color 280ms var(--ease);
+  }
+  .stone.open .stone-num,
+  .stone.complete .stone-num { color: var(--t-1); }
+  .stone-titles {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+  .stone-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--t-1);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .stone-purpose {
+    font-size: 12.5px;
+    color: var(--t-3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    line-height: 1.3;
+  }
+  .stone-meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .stone-progress {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--t-2);
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+    transition: color 280ms var(--ease);
+  }
+  .stone.complete .stone-progress { color: var(--t-1); }
+  .stone-chev {
+    color: var(--t-3);
+    transition: transform 360ms var(--spring), color 280ms var(--ease);
+    width: 13px;
+    height: 13px;
+    flex-shrink: 0;
+  }
+  .stone.open .stone-chev { transform: rotate(90deg); color: var(--t-1); }
+  .stone-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 460ms var(--spring);
+  }
+  .stone.open .stone-body {
+    max-height: 2800px;
+  }
+  .stone-inner {
+    padding: 4px 20px 22px;
+    border-top: 0.5px solid var(--line-1);
+    padding-top: 18px;
+    animation: stoneInner 380ms var(--ease) both;
+  }
+  @keyframes stoneInner {
+    from { opacity: 0; transform: translateY(-4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============================================================
+     CHECK ROWS
+     ============================================================ */
+  .check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .check-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 12px 0;
+    cursor: pointer;
+    border-bottom: 0.5px solid rgba(255,255,255,0.04);
+    transition: padding 200ms var(--ease);
+  }
+  .check-row:last-child { border-bottom: none; }
+  .check-row:active { transform: scale(0.998); }
+  .check-box {
+    width: 21px; height: 21px;
+    border-radius: 50%;
+    border: 1.5px solid var(--line-3);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: all 220ms var(--spring);
+    background: transparent;
+  }
+  .check-row.done .check-box {
+    background: var(--t-1);
+    border-color: var(--t-1);
+    transform: scale(1.05);
+  }
+  .check-row.done .check-box::after {
+    content: "";
+    width: 9px;
+    height: 5px;
+    border-left: 1.6px solid var(--bg-base);
+    border-bottom: 1.6px solid var(--bg-base);
+    transform: rotate(-45deg) translate(0px, -1px);
+  }
+  .check-label {
+    font-size: 14px;
+    color: var(--t-1);
+    transition: color 220ms var(--ease);
+    line-height: 1.35;
+    letter-spacing: -0.005em;
+  }
+  .check-row.done .check-label {
+    color: var(--t-3);
+    text-decoration: line-through;
+    text-decoration-color: var(--t-5);
+    text-decoration-thickness: 0.5px;
+  }
+
+  /* ============================================================
+     SEGMENTED SELECTOR
+     ============================================================ */
+  .segmented {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 4px;
+    background: rgba(0,0,0,0.32);
+    border: 0.5px solid var(--line-1);
+    border-radius: 11px;
+    padding: 4px;
+    margin-top: 14px;
+  }
+  .seg-btn {
+    background: transparent;
+    border: none;
+    color: var(--t-2);
+    padding: 9px 6px 8px;
+    border-radius: 8px;
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.10em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 240ms var(--spring);
+  }
+  .seg-btn.active {
+    background: var(--rise-3);
+    color: var(--t-1);
+    box-shadow: var(--inset-bright), 0 1px 1px rgba(0,0,0,0.3);
+  }
+
+  /* ============================================================
+     SUB LABELS / MICRO COPY
+     ============================================================ */
+  .sub-label {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--t-3);
+    margin: 20px 0 12px;
+  }
+  .micro-copy {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13.5px;
+    color: var(--t-3);
+    margin-top: 16px;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+  }
+
+  /* ============================================================
+     INPUTS
+     ============================================================ */
+  input[type="text"], input[type="number"], input[type="date"], input[type="time"], textarea, select {
+    width: 100%;
+    background: rgba(0,0,0,0.30);
+    border: 0.5px solid var(--line-1);
+    border-radius: var(--r-1);
+    color: var(--t-1);
+    font-family: var(--sans);
+    font-size: 14px;
+    padding: 11px 13px;
+    outline: none;
+    transition: border-color 200ms var(--ease), background 200ms var(--ease);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--line-3);
+    background: rgba(0,0,0,0.42);
+    box-shadow:
+      0 0 0 3px rgba(255,255,255,0.035),
+      0 0 14px rgba(255,255,255,0.05);
+  }
+  input::placeholder, textarea::placeholder { color: var(--t-4); }
+  textarea {
+    resize: vertical;
+    min-height: 56px;
+    font-family: var(--sans);
+    line-height: 1.4;
+  }
+  select {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6' fill='none'><path d='M1 1l4 4 4-4' stroke='rgba(248,249,252,0.42)' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-repeat: no-repeat;
+    background-position: right 13px center;
+    padding-right: 34px;
+  }
+
+  .field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+    margin-top: 10px;
+  }
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .field-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--t-3);
+  }
+
+  /* ============================================================
+     MINI ROW (meal/walk)
+     ============================================================ */
+  .mini-row {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 11px 12px;
+    background: rgba(0,0,0,0.22);
+    border: 0.5px solid var(--line-1);
+    border-radius: var(--r-1);
+    margin-bottom: 7px;
+    transition: background 200ms var(--ease);
+  }
+  .mini-row:active { background: rgba(0,0,0,0.30); }
+  .mini-row .check-box { width: 19px; height: 19px; }
+  .mini-row select, .mini-row input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 4px 0;
+    font-size: 13px;
+    color: var(--t-1);
+    min-width: 0;
+  }
+  .mini-row select { color: var(--t-2); padding-right: 18px; }
+  .mini-row .mini-label {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 500;
+    color: var(--t-2);
+    letter-spacing: 0.06em;
+    flex-shrink: 0;
+    min-width: 56px;
+  }
+
+  /* ============================================================
+     TAGS
+     ============================================================ */
+  .tag {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 4px 9px 3px;
+    border-radius: 999px;
+    border: 0.5px solid var(--line-2);
+    color: var(--t-2);
+    background: var(--rise-1);
+    line-height: 1;
+  }
+  .tag.due  { color: var(--t-1); border-color: var(--line-3); background: var(--rise-3); }
+  .tag.done { color: var(--t-2); border-color: var(--line-2); background: var(--rise-2); }
+  .tag.danger { color: var(--rec); border-color: var(--rec-line); background: var(--rec-soft); }
+
+  /* ============================================================
+     DOTS
+     ============================================================ */
+  .dot {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--t-4);
+    margin-right: 0;
+    flex-shrink: 0;
+  }
+  .dot.good { background: var(--t-1); box-shadow: 0 0 6px rgba(255,255,255,0.32); }
+  .dot.warn { background: var(--t-2); }
+  .dot.bad  { background: var(--rec); box-shadow: 0 0 8px rgba(255,94,108,0.5); }
+
+  /* ============================================================
+     BOTTOM NAV — floating glass island
+     ============================================================ */
+  .bottom-nav {
+    position: fixed;
+    left: 0; right: 0;
+    bottom: 0;
+    padding: 0 14px calc(12px + var(--safe-bottom));
+    z-index: 50;
+    pointer-events: none;
+  }
+  .bottom-nav-inner {
+    max-width: var(--app-w);
+    margin: 0 auto;
+    background: rgba(10,10,14,0.62);
+    will-change: transform;
+    backdrop-filter: blur(36px) saturate(180%);
+    -webkit-backdrop-filter: blur(36px) saturate(180%);
+    border: 0.5px solid var(--line-2);
+    border-radius: 26px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    box-shadow:
+      var(--inset-bright),
+      0 1px 1px rgba(0,0,0,0.4),
+      0 12px 40px rgba(0,0,0,0.55);
+    pointer-events: auto;
+    padding: 6px;
+    position: relative;
+  }
+  .nav-btn {
+    background: transparent;
+    border: none;
+    color: var(--t-3);
+    padding: 11px 6px 9px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    transition: color 240ms var(--ease), background 240ms var(--ease);
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    border-radius: 18px;
+    position: relative;
+  }
+  .nav-btn svg {
+    width: 21px;
+    height: 21px;
+    stroke-width: 1.6;
+    transition: transform 280ms var(--spring);
+  }
+  .nav-btn:active svg { transform: scale(0.92); }
+  .nav-btn.active {
+    color: var(--t-1);
+    background: var(--rise-3);
+    box-shadow: var(--inset-bright);
+  }
+
+  /* ============================================================
+     FLOATING RESET FAB
+     ============================================================ */
+  .reset-fab {
+    position: fixed;
+    right: 22px;
+    bottom: calc(var(--nav-h) + var(--safe-bottom) + 22px);
+    z-index: 40;
+    will-change: transform;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(20,20,24,0.78);
+    border: 0.5px solid var(--line-2);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    color: var(--t-1);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    box-shadow: var(--inset-bright), 0 1px 2px rgba(0,0,0,0.5), 0 10px 30px rgba(0,0,0,0.5);
+    transition: transform 240ms var(--spring), background 240ms var(--ease);
+  }
+  .reset-fab:active { transform: scale(0.92); background: rgba(30,30,36,0.88); }
+  .reset-fab svg { width: 20px; height: 20px; stroke-width: 1.7; }
+
+  /* ============================================================
+     BOTTOM SHEET
+     ============================================================ */
+  .sheet-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    z-index: 100;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 320ms var(--ease);
+  }
+  .sheet-backdrop.open { opacity: 1; pointer-events: auto; }
+
+  .sheet {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    max-width: var(--app-w);
+    margin: 0 auto;
+    background: rgba(14,14,18,0.92);
+    backdrop-filter: blur(48px) saturate(180%);
+    -webkit-backdrop-filter: blur(48px) saturate(180%);
+    border-top: 0.5px solid var(--line-3);
+    border-left: 0.5px solid var(--line-2);
+    border-right: 0.5px solid var(--line-2);
+    border-radius: 28px 28px 0 0;
+    z-index: 101;
+    transform: translateY(100%);
+    transition: transform 460ms var(--spring);
+    padding: 12px 20px calc(32px + var(--safe-bottom));
+    max-height: 85vh;
+    overflow-y: auto;
+    box-shadow: 0 -1px 0 rgba(255,255,255,0.06), 0 -20px 60px rgba(0,0,0,0.5);
+  }
+  .sheet.open { transform: translateY(0); }
+  .sheet-handle {
+    width: 38px; height: 4px;
+    background: rgba(255,255,255,0.22);
+    border-radius: 999px;
+    margin: 0 auto 18px;
+  }
+  .sheet-title {
+    font-family: var(--serif);
+    font-size: 30px;
+    line-height: 1.1;
+    color: var(--t-1);
+    margin-bottom: 6px;
+    letter-spacing: -0.02em;
+  }
+  .sheet-subtitle {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14.5px;
+    color: var(--t-2);
+    margin-bottom: 22px;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+  }
+  .sheet-options {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .sheet-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--rise-1);
+    border: 0.5px solid var(--line-1);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 240ms var(--spring);
+  }
+  .sheet-option:active {
+    background: var(--rise-3);
+    transform: scale(0.985);
+  }
+  .sheet-option-icon {
+    width: 34px; height: 34px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: var(--rise-2);
+    border: 0.5px solid var(--line-1);
+    display: grid;
+    place-items: center;
+    font-size: 16px;
+  }
+  .sheet-option-text {
+    font-size: 14.5px;
+    color: var(--t-1);
+    letter-spacing: -0.005em;
+  }
+
+  /* ============================================================
+     VIEW SWITCHING
+     ============================================================ */
+  .view {
+    display: none;
+    animation: viewIn 460ms var(--spring) both;
+  }
+  .view.active { display: block; }
+  @keyframes viewIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* stagger children of active Today view */
+  .view.active > * { animation: childIn 420ms var(--spring) both; }
+  .view.active > *:nth-child(1) { animation-delay: 0ms; }
+  .view.active > *:nth-child(2) { animation-delay: 40ms; }
+  .view.active > *:nth-child(3) { animation-delay: 80ms; }
+  .view.active > *:nth-child(4) { animation-delay: 110ms; }
+  .view.active > *:nth-child(5) { animation-delay: 140ms; }
+  .view.active > *:nth-child(6) { animation-delay: 170ms; }
+  .view.active > *:nth-child(7) { animation-delay: 200ms; }
+  .view.active > *:nth-child(8) { animation-delay: 225ms; }
+  .view.active > *:nth-child(n+9) { animation-delay: 250ms; }
+  @keyframes childIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============================================================
+     BODY / MONEY / PROOF VIEWS
+     ============================================================ */
+  .view-header { margin-bottom: 26px; }
+  .view-eyebrow {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--t-3);
+    margin-bottom: 10px;
+  }
+  .view-title {
+    font-family: var(--serif);
+    font-size: 44px;
+    line-height: 0.96;
+    letter-spacing: -0.025em;
+    color: var(--t-1);
+  }
+
+  .panel {
+    padding: 20px;
+    border-radius: var(--r-3);
+    background: var(--rise-1);
+    border: 0.5px solid var(--line-1);
+    backdrop-filter: blur(22px) saturate(150%);
+    -webkit-backdrop-filter: blur(22px) saturate(150%);
+    box-shadow: var(--inset-soft), var(--shadow-card);
+    margin-bottom: 12px;
+  }
+  .panel-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--t-1);
+    margin-bottom: 16px;
+    letter-spacing: -0.015em;
+  }
+
+  .stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  .stat-tile {
+    padding: 16px;
+    background: rgba(0,0,0,0.24);
+    border: 0.5px solid var(--line-1);
+    border-radius: var(--r-1);
+  }
+  .stat-tile-label {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--t-3);
+    margin-bottom: 8px;
+  }
+  .stat-tile-value {
+    font-family: var(--serif);
+    font-size: 28px;
+    line-height: 0.95;
+    color: var(--t-1);
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat-tile-value .unit {
+    font-size: 13px;
+    color: var(--t-3);
+    margin-left: 4px;
+  }
+
+  .progress-line {
+    height: 3px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-top: 12px;
+  }
+  .progress-line-fill {
+    height: 100%;
+    background: var(--t-1);
+    border-radius: 999px;
+    transition: width 600ms var(--spring);
+  }
+
+  /* streak rows */
+  .streak-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 0.5px solid rgba(255,255,255,0.04);
+  }
+  .streak-row:last-child { border-bottom: none; }
+  .streak-name {
+    font-size: 13.5px;
+    color: var(--t-2);
+    letter-spacing: -0.005em;
+  }
+  .streak-value {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--t-1);
+    letter-spacing: 0.04em;
+    font-variant-numeric: tabular-nums;
+  }
+  .streak-value.big {
+    font-family: var(--serif);
+    font-size: 20px;
+    letter-spacing: -0.015em;
+  }
+
+  /* workout list */
+  .workout-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .workout-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px 14px;
+    background: rgba(0,0,0,0.22);
+    border: 0.5px solid var(--line-1);
+    border-radius: var(--r-1);
+    cursor: pointer;
+    transition: background 200ms var(--ease);
+  }
+  .workout-item:active { background: rgba(0,0,0,0.34); }
+  .workout-item.done .lift-name {
+    color: var(--t-3);
+    text-decoration: line-through;
+    text-decoration-color: var(--t-5);
+    text-decoration-thickness: 0.5px;
+  }
+  .lift-name { font-size: 13.5px; color: var(--t-1); letter-spacing: -0.005em; }
+  .lift-sets {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--t-3);
+    margin-left: auto;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* settings sheet */
+  .setting-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 0.5px solid rgba(255,255,255,0.04);
+    gap: 14px;
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-label { font-size: 14px; color: var(--t-1); letter-spacing: -0.005em; }
+  .setting-input { max-width: 130px; text-align: right; }
+
+  .danger-btn {
+    width: 100%;
+    background: var(--bad-soft);
+    border: 0.5px solid var(--bad-line);
+    color: var(--bad);
+    padding: 14px;
+    border-radius: var(--r-1);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: all 240ms var(--spring);
+  }
+  .danger-btn:active { transform: scale(0.99); }
+
+  .ghost-btn {
+    background: var(--rise-1);
+    border: 0.5px solid var(--line-1);
+    color: var(--t-2);
+    padding: 11px 14px;
+    border-radius: var(--r-1);
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 240ms var(--spring);
+  }
+  .ghost-btn:active { background: var(--rise-3); transform: scale(0.99); }
+  .ghost-btn.full { width: 100%; }
+
+  /* divider */
+  .hairline {
+    height: 0.5px;
+    background: var(--line-1);
+    margin: 18px 0;
+  }
+
+  /* helper text */
+  .helper {
+    font-size: 12.5px;
+    color: var(--t-3);
+    line-height: 1.5;
+    letter-spacing: -0.005em;
+  }
+
+  /* page bottom breathable */
+  .bottom-spacer { height: 28px; }
+
+  /* hide native file input */
+  .hidden-file { display: none; }
+
+  /* ============================================================
+     ICONS
+     ============================================================ */
+  .ic { width: 22px; height: 22px; stroke-width: 1.6; }
+
+
+  /* ============================================================
+     RIGHT NOW CARD — time-aware next move
+     ============================================================ */
+  .right-now {
+    margin: 0 0 14px;
+    padding: 18px 20px 16px;
+    border-radius: var(--r-3);
+    background: var(--rise-1);
+    border: 0.5px solid var(--line-2);
+    backdrop-filter: blur(28px) saturate(160%);
+    -webkit-backdrop-filter: blur(28px) saturate(160%);
+    box-shadow: var(--inset-soft), var(--shadow-card);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition:
+      border-color 320ms var(--ease),
+      background 320ms var(--ease),
+      transform 240ms var(--spring);
+  }
+  .right-now::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(280px 180px at 100% 0%, rgba(255,255,255,0.05), transparent 70%);
+    pointer-events: none;
+    transition: opacity 400ms var(--ease);
+  }
+  .right-now:active { transform: scale(0.992); background: var(--rise-2); }
+  .right-now.right-now--sealed {
+    border-color: rgba(255,255,255,0.20);
+    background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+    box-shadow:
+      var(--inset-bright),
+      0 0 0 1px rgba(255,255,255,0.04),
+      0 0 32px rgba(255,255,255,0.06),
+      var(--shadow-card);
+    cursor: default;
+  }
+  .right-now.right-now--sealed::before {
+    background: radial-gradient(320px 220px at 50% 30%, rgba(255,255,255,0.08), transparent 70%);
+  }
+
+  .rn-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .rn-eyebrow {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--t-2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .rn-eyebrow .rn-pulse {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--t-1);
+    box-shadow: 0 0 8px rgba(255,255,255,0.45);
+    animation: rnPulse 2.2s var(--ease) infinite;
+    flex-shrink: 0;
+  }
+  .right-now--sealed .rn-pulse {
+    animation: none;
+    background: var(--t-1);
+    box-shadow: 0 0 12px rgba(255,255,255,0.6);
+  }
+  @keyframes rnPulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50%      { opacity: 0.55; transform: scale(0.7); }
+  }
+  .rn-arrow {
+    color: var(--t-3);
+    width: 14px;
+    height: 14px;
+    transition: transform 280ms var(--spring), color 280ms var(--ease);
+    flex-shrink: 0;
+  }
+  .right-now:active .rn-arrow { transform: translateX(3px); color: var(--t-1); }
+  .right-now--sealed .rn-arrow { display: none; }
+
+  .rn-text {
+    font-family: var(--serif);
+    font-size: 21px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    color: var(--t-1);
+    position: relative;
+  }
+  .rn-tag {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 13.5px;
+    color: var(--t-3);
+    margin-top: 6px;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+    position: relative;
+  }
+  .right-now--sealed .rn-text {
+    color: var(--t-1);
+  }
+  .right-now--sealed .rn-tag {
+    color: var(--t-2);
+  }
+
+  /* ============================================================
+     PROOF STRIP — phase + time additions
+     ============================================================ */
+  .proof-status-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    text-align: right;
+    padding-bottom: 6px;
+  }
+  .proof-status-line {
+    font-family: var(--mono);
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--t-2);
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    line-height: 1;
+  }
+  .proof-phase-line {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--t-3);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+  .proof-strip.proof--sealed {
+    border-color: rgba(255,255,255,0.20);
+    background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    box-shadow:
+      var(--inset-bright),
+      0 0 0 1px rgba(255,255,255,0.05),
+      0 0 36px rgba(255,255,255,0.08),
+      var(--shadow-card);
+  }
+  .proof-strip.proof--sealed::before {
+    background: radial-gradient(320px 220px at 30% 0%, rgba(255,255,255,0.08), transparent 70%);
+  }
+  .proof-strip.proof--just-sealed {
+    animation: sealedRipple 1400ms var(--ease) both;
+  }
+  @keyframes sealedRipple {
+    0%   { box-shadow: var(--inset-bright), 0 0 0 0 rgba(255,255,255,0.20), var(--shadow-card); }
+    50%  { box-shadow: var(--inset-bright), 0 0 0 8px rgba(255,255,255,0.06), 0 0 50px rgba(255,255,255,0.16), var(--shadow-card); }
+    100% { box-shadow: var(--inset-bright), 0 0 0 1px rgba(255,255,255,0.05), 0 0 36px rgba(255,255,255,0.08), var(--shadow-card); }
+  }
+
+  /* subtle breathing on proof percent */
+  .proof-pct {
+    animation: proofBreathe 5.5s var(--ease) infinite;
+    transform-origin: left center;
+  }
+  @keyframes proofBreathe {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.014); }
+  }
+
+  /* ============================================================
+     DAY SEALED — small celebration mark
+     ============================================================ */
+  .sealed-mark {
+    display: inline-block;
+    margin-left: 4px;
+    font-family: var(--serif);
+    font-style: normal;
+    color: var(--t-1);
+    font-size: 0.75em;
+    transform: translateY(-2px);
+    line-height: 1;
+  }
+
+
+  /* ============================================================
+     SLIDING PILL — bottom nav
+     ============================================================ */
+  .bottom-nav-inner { position: relative; }
+  .nav-pill {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 0;
+    width: 0;
+    will-change: transform, width;
+    background: var(--rise-3);
+    border-radius: 18px;
+    box-shadow: var(--inset-bright), 0 1px 1px rgba(0,0,0,0.25);
+    transition: transform 420ms var(--spring), width 420ms var(--spring), opacity 240ms var(--ease);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+  }
+  .nav-pill.ready { opacity: 1; }
+  .nav-btn { position: relative; z-index: 1; }
+  /* override per-button active background — pill handles it now */
+  .nav-btn.active { background: transparent; box-shadow: none; }
+
+  /* ============================================================
+     SLIDING PILL — segmented controls
+     ============================================================ */
+  .segmented { position: relative; }
+  .seg-pill {
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: 0;
+    will-change: transform, width;
+    background: var(--rise-3);
+    border-radius: 8px;
+    box-shadow: var(--inset-bright), 0 1px 1px rgba(0,0,0,0.3);
+    transition: transform 360ms var(--spring), width 360ms var(--spring), opacity 240ms var(--ease);
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0;
+  }
+  .seg-pill.ready { opacity: 1; }
+  .seg-btn { position: relative; z-index: 1; }
+  .seg-btn.active { background: transparent; box-shadow: none; }
+
+  /* ============================================================
+     STONE chevron — slight overshoot on rotate
+     ============================================================ */
+  .stone-chev {
+    transition:
+      transform 460ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      color 280ms var(--ease);
+  }
+
+  /* ============================================================
+     STONES cascade entry — staggered drop-in on Today's first paint
+     ============================================================ */
+  .view.entering .stone {
+    animation: stoneCascade 520ms var(--spring) both;
+  }
+  .view.entering .stone:nth-child(1) { animation-delay: 220ms; }
+  .view.entering .stone:nth-child(2) { animation-delay: 270ms; }
+  .view.entering .stone:nth-child(3) { animation-delay: 310ms; }
+  .view.entering .stone:nth-child(4) { animation-delay: 345ms; }
+  .view.entering .stone:nth-child(5) { animation-delay: 375ms; }
+  .view.entering .stone:nth-child(6) { animation-delay: 400ms; }
+  .view.entering .stone:nth-child(7) { animation-delay: 420ms; }
+  .view.entering .stone:nth-child(8) { animation-delay: 435ms; }
+  @keyframes stoneCascade {
+    from { opacity: 0; transform: translateY(8px); filter: blur(1px); }
+    to   { opacity: 1; transform: translateY(0);   filter: blur(0); }
+  }
+
+  /* ============================================================
+     SECTION DIVIDER — line draws across on view enter
+     ============================================================ */
+  .view.entering .section-divider .line {
+    transform-origin: left center;
+    animation: lineDraw 700ms var(--spring) 180ms both;
+  }
+  @keyframes lineDraw {
+    from { transform: scaleX(0); opacity: 0; }
+    to   { transform: scaleX(1); opacity: 1; }
+  }
+
+  /* ============================================================
+     STAT TILES — staggered fade-up on view enter
+     ============================================================ */
+  .view.entering .stat-tile {
+    animation: tileIn 540ms var(--spring) both;
+  }
+  .view.entering .stat-tile:nth-child(1) { animation-delay: 120ms; }
+  .view.entering .stat-tile:nth-child(2) { animation-delay: 165ms; }
+  .view.entering .stat-tile:nth-child(3) { animation-delay: 205ms; }
+  .view.entering .stat-tile:nth-child(4) { animation-delay: 240ms; }
+  @keyframes tileIn {
+    from { opacity: 0; transform: translateY(8px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* ============================================================
+     REC indicator — outer ring pulse (beacon)
+     ============================================================ */
+  .rec-indicator { position: relative; }
+  .rec-indicator::after {
+    content: "";
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 1px solid var(--rec);
+    opacity: 0;
+    animation: recRing 2.2s var(--ease) infinite;
+    pointer-events: none;
+  }
+  .rec.rec--done .rec-indicator::after { animation: none; opacity: 0; }
+  @keyframes recRing {
+    0%   { transform: scale(0.85); opacity: 0.6; }
+    70%  { transform: scale(2.4);  opacity: 0; }
+    100% { transform: scale(2.4);  opacity: 0; }
+  }
+
+  /* ============================================================
+     DAILY MISSION — strike-through draws across when complete
+     ============================================================ */
+  .dm-text { position: relative; }
+  .dm-text::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0.62em;
+    height: 1px;
+    background: var(--t-3);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 620ms cubic-bezier(0.7, 0, 0.3, 1);
+  }
+  .dm-text.done::after { transform: scaleX(1); }
+  .dm-text.done {
+    color: var(--t-3);
+    transition: color 500ms var(--ease) 280ms;
+  }
+  .dm-text:not(.done) {
+    transition: color 240ms var(--ease);
+  }
+
+  /* ============================================================
+     CARD PRESS — slightly more tactile on key cards
+     ============================================================ */
+  .right-now,
+  .proof-strip,
+  .rec,
+  .daily-mission,
+  .panel {
+    will-change: transform;
+  }
+
+  /* ============================================================
+     PROOF % — number tween smoothness
+     (visual support for the JS tween — keep transition off so
+     we don't double-animate; the JS handles the rolling)
+     ============================================================ */
+  #proofPct { transition: none; }
+
+
+  /* REC URGENCY — late-day pulse if still undone */
+  .rec.rec--urgent {
+    border-color: var(--rec-line);
+    box-shadow:
+      var(--inset-soft),
+      0 0 0 1px rgba(255,94,108,0.10),
+      0 0 30px rgba(255,94,108,0.16),
+      var(--shadow-rec);
+  }
+  .rec.rec--urgent::before {
+    background: radial-gradient(240px 200px at 100% 0%, rgba(255,94,108,0.14), transparent 70%);
+  }
+  .rec.rec--urgent .rec-indicator { animation-duration: 0.95s; }
+  .rec.rec--urgent .rec-indicator::after { animation-duration: 1.4s; }
+  .rec.rec--urgent .rec-eyebrow { color: var(--rec); }
+
+  /* DAY SEALED FLASH — full-screen radial pulse on crossing 100% */
+  .sealed-flash {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(closest-side, rgba(255,255,255,0.10), transparent 62%);
+    opacity: 0;
+    z-index: 998;
+    mix-blend-mode: screen;
+  }
+  .sealed-flash.fire {
+    animation: sealedFlash 1500ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+  @keyframes sealedFlash {
+    0%   { opacity: 0; transform: scale(0.55); }
+    35%  { opacity: 1; transform: scale(1); }
+    100% { opacity: 0; transform: scale(1.25); }
+  }
+
+
+  /* SMOOTHNESS — isolate heavy cards from each other for scroll perf */
+  .stone, .panel, .proof-strip, .rec, .daily-mission, .right-now {
+    contain: layout paint;
+  }
+
+  /* ============================================================
+     RESPONSIVE
+     ============================================================ */
+  @media (max-width: 380px) {
+    #app { padding-left: 14px; padding-right: 14px; }
+    .mission-text { font-size: 30px; }
+    .proof-pct { font-size: 50px; }
+    .rec-title { font-size: 23px; }
+  }
+  /* ============================================================
+     SPLASH SCREEN
+     ============================================================ */
+  .splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 26px;
+    background: var(--bg-void);
+    pointer-events: none;
+    animation: splashFade 1300ms cubic-bezier(0.65, 0, 0.35, 1) 1750ms forwards;
+  }
+  .splash::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(720px 520px at 50% 38%, rgba(255,255,255,0.05), transparent 60%),
+      linear-gradient(180deg, #08080b 0%, #030305 100%);
+    z-index: -1;
+  }
+  @keyframes splashFade {
+    0%   { opacity: 1; transform: scale(1); filter: blur(0); }
+    100% { opacity: 0; transform: scale(1.035); filter: blur(2px); visibility: hidden; }
+  }
+  .splash-mark {
+    width: 100px;
+    height: 100px;
+    display: grid;
+    place-items: center;
+    animation:
+      splashMark 1400ms cubic-bezier(0.22, 1, 0.36, 1) both,
+      splashBreathe 4.4s ease-in-out 1400ms infinite;
+  }
+  .splash-mark img,
+  .splash-mark svg {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    filter: drop-shadow(0 14px 36px rgba(0,0,0,0.65));
+  }
+  @keyframes splashMark {
+    0%   { opacity: 0; transform: scale(0.82); filter: blur(6px); }
+    55%  { opacity: 1; }
+    100% { opacity: 1; transform: scale(1);    filter: blur(0); }
+  }
+  @keyframes splashBreathe {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.018); }
+  }
+  .splash-word {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -0.025em;
+    color: var(--t-1);
+    animation: splashIn 1100ms cubic-bezier(0.22, 1, 0.36, 1) 420ms both;
+  }
+  .splash-tag {
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 14.5px;
+    color: var(--t-3);
+    letter-spacing: -0.005em;
+    animation: splashIn 1100ms cubic-bezier(0.22, 1, 0.36, 1) 680ms both;
+    margin-top: -12px;
+  }
+  @keyframes splashIn {
+    from { opacity: 0; transform: translateY(8px); filter: blur(2px); }
+    to   { opacity: 1; transform: translateY(0);   filter: blur(0); }
+  }
+
+  /* ============================================================
+     BRAND MARK (Proof tab footer)
+     ============================================================ */
+  .brand-mark {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 36px 0 6px;
+    opacity: 0.65;
+    transition: opacity 240ms var(--ease);
+  }
+  .brand-mark:hover { opacity: 0.85; }
+  .brand-mark-inner {
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: var(--rise-1);
+    border: 0.5px solid var(--line-1);
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    box-shadow: var(--inset-soft);
+  }
+  .brand-mark-inner img,
+  .brand-mark-inner svg {
+    width: 78%;
+    height: 78%;
+    object-fit: contain;
+    display: block;
+  }
+  .brand-mark-text {
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+    color: var(--t-3);
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient" aria-hidden="true"></div>
+
+<!-- SPLASH SCREEN -->
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash-mark" id="splashMark">
+    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <linearGradient id="optGradSplash" x1="20%" y1="10%" x2="85%" y2="90%">
+          <stop offset="0%" stop-color="rgba(255,255,255,0.98)"/>
+          <stop offset="100%" stop-color="rgba(255,255,255,0.55)"/>
+        </linearGradient>
+      </defs>
+      <circle cx="50" cy="50" r="40" fill="none" stroke="url(#optGradSplash)" stroke-width="3.4"/>
+      <rect x="32.5" y="32.5" width="35" height="35" rx="7" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.6" transform="rotate(45 50 50)"/>
+    </svg>
+  </div>
+  <div class="splash-word">Optimal</div>
+  <div class="splash-tag">Proof, not perfection.</div>
+</div>
+<script>
+  // Synchronous — swap in uploaded logo before paint, if previously saved
+  (function() {
+    try {
+      var raw = localStorage.getItem("optimal_v1_state");
+      if (!raw) return;
+      var s = JSON.parse(raw);
+      if (s && s.logoDataUrl) {
+        var m = document.getElementById("splashMark");
+        if (m) m.innerHTML = '<img src="' + s.logoDataUrl + '" alt="Optimal" />';
+      }
+    } catch (e) { /* fall back to SVG */ }
+  })();
+</script>
+
+<div id="app">
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-mark" id="logoMark" title="Tap to upload your logo"></div>
+      <div class="wordmark">Optimal</div>
+    </div>
+    <button class="mode-chip" id="modeChip">Pre-License</button>
+    <input type="file" accept="image/*" id="logoUpload" class="hidden-file" />
+  </header>
+
+  <!-- ============ TODAY VIEW ============ -->
+  <section class="view active" id="view-today">
+    <div class="date-row">
+      <span id="dateText">—</span>
+      <span class="day-num" id="dayNum">Day 1</span>
+    </div>
+
+    <!-- Main Mission Hero -->
+    <div class="mission">
+      <div class="mission-label">Main Mission</div>
+      <div
+        class="mission-text"
+        id="mainMission"
+        contenteditable="true"
+        data-placeholder="Get licensed. Build proof. Protect the day."
+      ></div>
+      <div class="system-phrase" id="systemPhrase">Proof, not perfection.</div>
+    </div>
+
+    <!-- RIGHT NOW — time-aware next move -->
+    <div class="right-now" id="rightNowCard">
+      <div class="rn-head">
+        <div class="rn-eyebrow">
+          <span class="rn-pulse" id="rnPulse"></span>
+          <span id="rnEyebrow">Right Now</span>
+        </div>
+        <svg class="rn-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 6l6 6-6 6"/>
+        </svg>
+      </div>
+      <div class="rn-text" id="rnText">—</div>
+      <div class="rn-tag" id="rnTag"></div>
+    </div>
+
+    <!-- Proof Strip — command deck -->
+    <div class="proof-strip" id="proofStrip">
+      <div class="proof-head">
+        <div class="proof-pct-wrap">
+          <div class="proof-pct-label">Proof of Day</div>
+          <div class="proof-pct"><span id="proofPct" class="num-tabular">0</span><span class="pct-sym">%</span></div>
+        </div>
+        <div class="proof-status-stack" id="proofStatus">
+          <div class="proof-status-line">
+            <span class="dot" id="proofDot"></span><span id="proofStatusText">Build Proof</span>
+          </div>
+          <div class="proof-phase-line" id="proofPhaseLine">Morning · —</div>
+        </div>
+      </div>
+      <div class="proof-bar"><div class="proof-bar-fill" id="proofBarFill" style="width:0%"></div></div>
+      <div class="proof-stats" id="proofStats"></div>
+    </div>
+
+    <!-- DAILY RAW VIDEO — REC card (prominent) -->
+    <div class="rec" id="recCard">
+      <div class="rec-head">
+        <span class="rec-indicator" id="recIndicator"></span>
+        <span class="rec-eyebrow" id="recEyebrow">Required · Daily Raw Video</span>
+        <span class="rec-badge" id="recBadge">REC</span>
+      </div>
+      <div class="rec-title" id="recTitle">One raw video — record it.</div>
+      <div class="rec-meta" id="recMeta">No edits. No retakes. Just truth, on camera.</div>
+      <input
+        type="text"
+        class="rec-input"
+        id="recTopicInput"
+        data-input="output.videoTitle"
+        placeholder="Topic — what's the raw thought?"
+      />
+      <button class="rec-action" id="recActionBtn" data-toggle="output.items:0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" id="recActionIcon">
+          <circle cx="12" cy="12" r="5" fill="currentColor"/>
+          <circle cx="12" cy="12" r="9"/>
+        </svg>
+        <span id="recActionLabel">Mark Recorded</span>
+      </button>
+    </div>
+
+    <!-- Daily Mission -->
+    <div class="daily-mission">
+      <div class="dm-head">
+        <div class="dm-label">Daily Mission</div>
+        <button class="dm-suggest-btn" id="dmSuggestBtn">Suggest</button>
+      </div>
+      <div
+        class="dm-text"
+        id="dailyMissionText"
+        contenteditable="true"
+        data-placeholder="One thing today that creates proof."
+      ></div>
+      <div class="dm-actions">
+        <button class="dm-complete" id="dmCompleteBtn">Mark Complete</button>
+      </div>
+    </div>
+
+    <!-- Stones Section -->
+    <div class="section-divider">
+      <div class="eyebrow">The Eight Stones</div>
+      <div class="line"></div>
+    </div>
+
+    <div class="stones" id="stonesContainer"></div>
+
+    <div class="bottom-spacer"></div>
+  </section>
+
+  <!-- ============ BODY VIEW ============ -->
+  <section class="view" id="view-body">
+    <div class="view-header">
+      <div class="view-eyebrow">Stone V · Body</div>
+      <div class="view-title">Body</div>
+    </div>
+    <div id="bodyViewContent"></div>
+  </section>
+
+  <!-- ============ MONEY VIEW ============ -->
+  <section class="view" id="view-money">
+    <div class="view-header">
+      <div class="view-eyebrow">Stone VI · Position</div>
+      <div class="view-title">Money</div>
+    </div>
+    <div id="moneyViewContent"></div>
+  </section>
+
+  <!-- ============ PROOF VIEW ============ -->
+  <section class="view" id="view-proof">
+    <div class="view-header">
+      <div class="view-eyebrow">History · Streaks</div>
+      <div class="view-title">Proof</div>
+    </div>
+    <div id="proofViewContent"></div>
+  </section>
+
+</div>
+
+<!-- Floating Reset -->
+<button class="reset-fab" id="resetFab" title="Reset before collapse">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M3 12a9 9 0 1 0 3-6.7"/>
+    <path d="M3 4v5h5"/>
+  </svg>
+</button>
+
+<!-- Bottom Nav -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <div class="nav-pill" id="navPill" aria-hidden="true"></div>
+    <button class="nav-btn active" data-view="today">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="3.5"/>
+        <circle cx="12" cy="12" r="9"/>
+      </svg>
+      Today
+    </button>
+    <button class="nav-btn" data-view="body">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="5" r="2.4"/>
+        <path d="M8 22 12 13l4 9"/>
+        <path d="M6 11h12"/>
+      </svg>
+      Body
+    </button>
+    <button class="nav-btn" data-view="money">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="6" width="18" height="13" rx="2"/>
+        <path d="M3 10h18"/>
+        <circle cx="12" cy="14.5" r="1.6"/>
+      </svg>
+      Money
+    </button>
+    <button class="nav-btn" data-view="proof">
+      <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 13l4 4L19 7"/>
+        <path d="M5 21h14"/>
+      </svg>
+      Proof
+    </button>
+  </div>
+</nav>
+
+<!-- Reset Bottom Sheet -->
+<div class="sheet-backdrop" id="resetBackdrop"></div>
+<aside class="sheet" id="resetSheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title">Reset Before Collapse</div>
+  <div class="sheet-subtitle">One bad habit does not get the whole day. Pick one — you'll be steadier in ten minutes.</div>
+  <div class="sheet-options" id="resetOptions"></div>
+</aside>
+
+<!-- Settings Bottom Sheet -->
+<div class="sheet-backdrop" id="settingsBackdrop"></div>
+<aside class="sheet" id="settingsSheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title">System</div>
+  <div class="sheet-subtitle">Configure targets, mode, and starting state.</div>
+  <div id="settingsContent"></div>
+</aside>
+
+<script>
+/* ============================================================
+   OPTIMAL — single-file proof system
+   ============================================================ */
+
+// ---------- CONSTANTS ----------
+const SYSTEM_PHRASES = [
+  "Study creates license. License creates opportunity.",
+  "Food creates body.",
+  "Walk instead of scroll.",
+  "One bad habit does not get the whole day.",
+  "Proof, not perfection.",
+  "Protect your position.",
+  "Output creates signal.",
+  "Optimal creates proof.",
+  "Control before comfort.",
+  "Raw proof beats perfect silence.",
+  "Record before you feel ready.",
+  "Calls create money."
+];
+
+const SUGGESTED_MISSIONS = [
+  "Record one raw walking video before overthinking it.",
+  "Study one weak insurance topic until it feels easy.",
+  "Eat every meal outside the bedroom today.",
+  "Add 5 songs to a playlist that matches today's mood.",
+  "Try one new gym variation.",
+  "Cancel one useless subscription.",
+  "Clean one surface before bed.",
+  "Research wholesaling for 30 minutes — write 3 things learned.",
+  "Do wet rag eye reset before touching short-form content.",
+  "Make one meal you have not eaten this week.",
+  "Take a content walk and record one thought.",
+  "Read 10 pages instead of scrolling tonight.",
+  "Write down 3 bad habits you avoided today."
+];
+
+const RESET_OPTIONS = [
+  { icon: "🚶", label: "Take a 10-minute walk" },
+  { icon: "🧊", label: "Put wet rag on eyes" },
+  { icon: "🍎", label: "Eat a snack" },
+  { icon: "💧", label: "Drink water" },
+  { icon: "📵", label: "No phone for 15 minutes" },
+  { icon: "🧼", label: "Clean one surface" },
+  { icon: "🚿", label: "Shower reset" },
+  { icon: "✏️", label: "Write one sentence" },
+  { icon: "🎤", label: "Record one raw thought" },
+  { icon: "🪟", label: "Open window — get light" }
+];
+
+// ---------- STONE DEFINITIONS ----------
+const STONES = [
+  {
+    id: "eyes",
+    num: "I",
+    title: "Eyes / Start",
+    purpose: "Heavy eyes start the spiral.",
+    items: [
+      "Woke up",
+      "No phone spiral in bed",
+      "Ice on eyes",
+      "Wet rag on eyes 10–15 min",
+      "Outside or window light",
+      "Water",
+      "Eye strain break completed"
+    ],
+    micro: "Light first. Phone last."
+  },
+  {
+    id: "hygiene",
+    num: "II",
+    title: "Hygiene",
+    purpose: "Self-respect, not performance.",
+    items: [
+      "Brushed teeth",
+      "Flossed",
+      "Showered",
+      "Actually washed body",
+      "Deodorant",
+      "Face rinse / skincare",
+      "Clean clothes",
+      "Shave (if shave day)"
+    ],
+    micro: "Clean is not performative. Clean is proof."
+  },
+  {
+    id: "food",
+    num: "III",
+    title: "Food / Bulk",
+    purpose: "Do not let the bulk collapse.",
+    items: [
+      "Weight logged",
+      "Calories hit",
+      "Protein hit",
+      "Ate outside bedroom",
+      "New food or meal variation"
+    ],
+    micro: "Food creates body."
+  },
+  {
+    id: "walks",
+    num: "IV",
+    title: "Walks",
+    purpose: "Reset, digest, record, release.",
+    items: [],
+    micro: "Walk instead of scroll."
+  },
+  {
+    id: "body",
+    num: "V",
+    title: "Body / Gym",
+    purpose: "80% serious work. 20% novelty.",
+    items: [
+      "Workout completed",
+      "Main lift completed",
+      "Novelty movement completed",
+      "Recovery checked"
+    ],
+    micro: "Mass is patience."
+  },
+  {
+    id: "license",
+    num: "VI",
+    title: "License / Money",
+    purpose: "Position the next move.",
+    items: [], // dynamic by mode
+    micro: "Study creates license. License creates opportunity."
+  },
+  {
+    id: "output",
+    num: "VII",
+    title: "Output / Signal",
+    purpose: "One raw video minimum. Every day.",
+    items: [
+      "Raw video recorded",
+      "Video posted",
+      "3 content ideas written",
+      "Reading done",
+      "Business model note",
+      "Playlist ritual (if due)"
+    ],
+    micro: "Raw proof beats perfect silence."
+  },
+  {
+    id: "control",
+    num: "VIII",
+    title: "Control / Shutdown",
+    purpose: "Anti-collapse. Protect tomorrow.",
+    items: [
+      "Porn-free",
+      "No short-form binge",
+      "No bedroom eating",
+      "No phone spiral before bed",
+      "Room reset",
+      "Clothes / food prepared for tomorrow",
+      "Evening brush",
+      "Read instead of scroll",
+      "Shutdown completed"
+    ],
+    micro: "Control before comfort."
+  }
+];
+
+const PRE_LICENSE_ITEMS = [
+  "Study Block 1",
+  "Study Block 2",
+  "Practice questions",
+  "Wrong answer review",
+  "Weak topic review",
+  "Kaplan / pre-license progress",
+  "Agency / IMO research",
+  "Driver's license step",
+  "Subscription / money check"
+];
+
+const LICENSED_ITEMS = [
+  "Call Block 1",
+  "Call Block 2",
+  "Call Block 3",
+  "Follow-ups",
+  "Appointments set",
+  "Applications submitted",
+  "Income logged",
+  "Lead source tracked",
+  "Chargeback risk notes"
+];
+
+// ---------- WORKOUT CYCLE ----------
+const WORKOUTS = [
+  {
+    title: "Push",
+    subtitle: "Chest · Shoulders · Triceps",
+    main: "Barbell Bench Press",
+    lifts: [
+      ["Barbell Bench Press", "4 × 6–10"],
+      ["Dumbbell Shoulder Press", "4 × 8–12"],
+      ["Incline Dumbbell Press", "3 × 8–12"],
+      ["Band Lateral Raises", "3 × 12–15"],
+      ["Dips", "3 × 8–12"],
+      ["Band Tricep Pushdowns", "3 × 12–15"]
+    ],
+    novelty: ["Pause bench", "Slow eccentric push-ups", "Banded push-ups", "Close-grip bench", "Dips form work", "One-arm DB floor press", "Overhead carry", "Handstand lean practice"]
+  },
+  {
+    title: "Pull",
+    subtitle: "Back · Biceps",
+    main: "Pull-Ups",
+    lifts: [
+      ["Pull-Ups", "4 × max"],
+      ["Barbell Rows", "4 × 6–10"],
+      ["Single-Arm DB Rows", "3 × 8–12"],
+      ["Band Face Pulls", "3 × 12–15"],
+      ["DB Bicep Curls", "3 × 10–12"],
+      ["Hammer Curls", "3 × 10–12"]
+    ],
+    novelty: ["Towel grip pull-ups", "Slow negative pull-ups", "Band-assisted high-rep pull-ups", "Inverted rows in cage", "Curl bar reverse curls", "Kettlebell rows", "Band straight-arm pulldowns", "Dead hangs"]
+  },
+  {
+    title: "Legs",
+    subtitle: "Quads · Glutes · Hamstrings",
+    main: "Barbell Squats",
+    lifts: [
+      ["Barbell Squats", "4 × 6–10"],
+      ["Romanian Deadlifts", "4 × 8–10"],
+      ["Bulgarian Split Squats", "3 × 8–10 ea"],
+      ["Kettlebell Swings", "3 × 15"],
+      ["Box Jumps", "3 × 6–8"],
+      ["Standing Calf Raises", "4 × 15–20"]
+    ],
+    novelty: ["Pause squats", "Goblet squat burnout", "Split squat form challenge", "Slow step-ups", "KB swing technique", "Box jump practice", "Walking lunges", "Calf raise dropset"]
+  },
+  {
+    title: "Rest / Light Bike",
+    subtitle: "Mobility · Recovery",
+    main: "Easy Bike",
+    lifts: [
+      ["Easy bike", "20–30 min"],
+      ["Mobility flow", "10 min"],
+      ["Stretching", "10 min"],
+      ["Long walk", "30+ min"],
+      ["Form practice", "as needed"],
+      ["Deep squat hold", "3 × 60s"],
+      ["Shoulder band mobility", "3 sets"]
+    ],
+    novelty: ["Yoga flow", "Foam rolling session", "Sauna or contrast shower", "Slow nasal breathing 10 min"]
+  },
+  {
+    title: "Upper Strength",
+    subtitle: "Heavy upper body",
+    main: "Weighted Pull-Ups",
+    lifts: [
+      ["Weighted Pull-Ups", "4 × 5–8"],
+      ["DB Bench Press", "4 × 8–12"],
+      ["Barbell Overhead Press", "3 × 6–10"],
+      ["Chest-Supported DB Rows", "3 × 10"],
+      ["Lateral Raises", "3 × 15"],
+      ["Curls + Tricep Ext. (SS)", "3 × 12"]
+    ],
+    novelty: ["Heavy negatives", "Incline push-ups to failure", "Floor press", "Band-resisted rows", "Curl bar 21s", "Farmer carries", "Dip hold", "Slow lateral raise challenge"]
+  },
+  {
+    title: "Lower Strength + Power",
+    subtitle: "Heavy legs · Optional sprints",
+    main: "Front Squats",
+    lifts: [
+      ["Front Squats / Goblet", "4 × 6–10"],
+      ["Deadlifts", "4 × 5–8"],
+      ["Step-Ups", "3 × 10 ea"],
+      ["Kettlebell Lunges", "3 × 12 ea"],
+      ["Bike Sprints (optional)", "8 × 20s/40s"]
+    ],
+    novelty: ["Deadlift form work", "Tempo RDLs", "KB clean practice", "Box jump practice", "Loaded carries", "Split squat jumps", "Step-up power reps", "Heavy backpack walk"]
+  },
+  {
+    title: "Rest",
+    subtitle: "Reset · Review · Plan",
+    main: "Weigh in",
+    lifts: [
+      ["Weigh in", ""],
+      ["Laundry", ""],
+      ["Grocery plan", ""],
+      ["Clean room", ""],
+      ["Light walk", "20 min"],
+      ["Review the week", ""]
+    ],
+    novelty: []
+  }
+];
+
+const BUSINESS_WEEKS = ["Wholesaling", "Marketing Agency", "AI Workflows / Automation", "Compare and decide"];
+
+const WALK_TYPES = ["Start walk", "Reset walk", "Digestion walk", "Content walk", "Decision walk", "Night release walk/run"];
+const WALK_DURATIONS = ["5 min", "10 min", "15 min", "20 min", "30+ min"];
+const MEAL_LOCATIONS = ["Kitchen table", "Kitchen counter", "Sunroom", "Living room", "Window spot", "Patio", "Other"];
+const VIDEO_LOCATIONS = ["Walking", "Bench", "Desk", "Room", "Outside", "Car", "Other"];
+const VIDEO_PLATFORMS = ["Not posted yet", "YouTube", "Instagram", "TikTok"];
+
+// ---------- STATE ----------
+const STORAGE_KEY = "optimal_v1_state";
+
+function defaultState() {
+  return {
+    schemaVersion: 1,
+    startDate: todayKey(),
+    mode: "preLicense",
+    mainMission: "",
+    logoDataUrl: null,
+    settings: {
+      caloriesTarget: 3000,
+      proteinTarget: 140,
+      walksTarget: 3,
+      wakeTime: "7:30",
+      videoTarget: 1,
+      shaveEvery: 3,
+      playlistEvery: 2,
+      moveFundGoal: 20000
+    },
+    profile: {
+      cash: 380,
+      moneySaved: 0,
+      weight: 137,
+      weightGoal: 165,
+      practiceScore: null,
+      weakTopics: "",
+      agencyShortlist: "",
+      examScheduled: false
+    },
+    days: {},
+    lastShavedDate: null,
+    lastPlaylistDate: null,
+    lastVisited: todayKey()
+  };
+}
+
+function newDay(dateKey) {
+  return {
+    date: dateKey,
+    eyes: { items: arr(7, false), eyeStatus: "Clear", notes: "" },
+    hygiene: { items: arr(8, false) },
+    food: {
+      items: arr(5, false),
+      meals: [
+        { completed: false, location: "", notes: "" },
+        { completed: false, location: "", notes: "" },
+        { completed: false, location: "", notes: "" }
+      ],
+      weight: null,
+      calories: 0,
+      protein: 0
+    },
+    walks: {
+      walks: [
+        { completed: false, type: "Start walk", duration: "10 min" },
+        { completed: false, type: "Digestion walk", duration: "15 min" },
+        { completed: false, type: "Content walk", duration: "20 min" }
+      ]
+    },
+    body: { items: arr(4, false), liftsDone: [], noveltyText: "" },
+    license: { items: arr(9, false), notes: "", moneySpent: 0 },
+    licensed: {
+      items: arr(9, false),
+      calls: 0, conversations: 0, appointments: 0,
+      applications: 0, sales: 0, premium: 0, commission: 0,
+      leadSource: "", notes: ""
+    },
+    output: {
+      items: arr(6, false),
+      videoTitle: "", videoLocation: "Walking", videoPlatform: "Not posted yet", videoNotes: "",
+      contentIdeas: "",
+      playlist: { created: false, songs: false, cover: false, description: false, mood: false }
+    },
+    control: { items: arr(9, false) },
+    dailyMission: { text: "", completed: false }
+  };
+}
+
+function arr(n, val) { return Array.from({ length: n }, () => val); }
+
+// ---------- HELPERS ----------
+function todayKey(d) {
+  const dt = d || new Date();
+  const y = dt.getFullYear();
+  const m = String(dt.getMonth() + 1).padStart(2, "0");
+  const day = String(dt.getDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+function fromKey(k) {
+  const [y, m, d] = k.split("-").map(Number);
+  return new Date(y, m - 1, d);
+}
+function dayDiff(a, b) {
+  const ms = fromKey(a) - fromKey(b);
+  return Math.round(ms / 86400000);
+}
+function fmtDate(d) {
+  return d.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" });
+}
+
+// ---------- LOAD / SAVE ----------
+let STATE = loadState();
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    // basic forward-compat
+    if (!parsed.schemaVersion) return Object.assign(defaultState(), parsed);
+    return parsed;
+  } catch (e) {
+    console.warn("Bad state, resetting", e);
+    return defaultState();
+  }
+}
+function saveState() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE)); }
+  catch (e) { console.warn("Save failed", e); }
+}
+
+// ensure today's day exists & rotation is fresh
+function ensureToday() {
+  const k = todayKey();
+  if (!STATE.days[k]) STATE.days[k] = newDay(k);
+  STATE.lastVisited = k;
+  saveState();
+  return STATE.days[k];
+}
+
+function currentDay() { return STATE.days[todayKey()]; }
+function dayNumber() {
+  const diff = dayDiff(todayKey(), STATE.startDate);
+  return Math.max(1, diff + 1);
+}
+function workoutForToday() {
+  const idx = (dayNumber() - 1) % 7;
+  return { idx, ...WORKOUTS[idx] };
+}
+function shaveStatus() {
+  if (!STATE.lastShavedDate) return { tag: "due", text: "Shave due today" };
+  const diff = dayDiff(todayKey(), STATE.lastShavedDate);
+  if (diff === 0) return { tag: "done", text: "Shaved today" };
+  if (diff >= STATE.settings.shaveEvery) return { tag: "due", text: "Shave due today" };
+  if (diff === STATE.settings.shaveEvery - 1) return { tag: "warn", text: "Shave due tomorrow" };
+  return { tag: "ok", text: `Shaved ${diff}d ago` };
+}
+function playlistDue() {
+  if (!STATE.lastPlaylistDate) return true;
+  return dayDiff(todayKey(), STATE.lastPlaylistDate) >= STATE.settings.playlistEvery;
+}
+
+// ---------- PROOF CALCULATION ----------
+function stoneCounts(stoneId) {
+  const day = currentDay();
+  if (!day) return { done: 0, total: 0 };
+  switch (stoneId) {
+    case "eyes": return countItems(day.eyes.items);
+    case "hygiene": return countItems(day.hygiene.items);
+    case "food": {
+      const fixed = countItems(day.food.items);
+      const meals = day.food.meals.filter(m => m.completed).length;
+      return { done: fixed.done + meals, total: fixed.total + 3 };
+    }
+    case "walks": {
+      const done = day.walks.walks.filter(w => w.completed).length;
+      return { done, total: STATE.settings.walksTarget };
+    }
+    case "body": return countItems(day.body.items);
+    case "license": {
+      if (STATE.mode === "preLicense") return countItems(day.license.items);
+      return countItems(day.licensed.items);
+    }
+    case "output": return countItems(day.output.items);
+    case "control": return countItems(day.control.items);
+  }
+  return { done: 0, total: 0 };
+}
+function countItems(items) {
+  return { done: items.filter(Boolean).length, total: items.length };
+}
+function totalProof() {
+  let d = 0, t = 0;
+  STONES.forEach(s => { const c = stoneCounts(s.id); d += c.done; t += c.total; });
+  return { done: d, total: t, pct: t === 0 ? 0 : Math.round((d / t) * 100) };
+}
+function proofStatusFor(pct) {
+  if (pct >= 85) return { text: "Position Protected", cls: "good" };
+  if (pct >= 60) return { text: "Day Stabilized", cls: "good" };
+  if (pct >= 35) return { text: "Build Proof", cls: "warn" };
+  if (pct >= 15) return { text: "Incomplete Proof", cls: "warn" };
+  return { text: "Collapse Risk", cls: "bad" };
+}
+
+// ============================================================
+// TIME-AWARE PHASE + NEXT MOVE
+// ============================================================
+
+function currentPhase() {
+  const h = new Date().getHours();
+  if (h >= 5  && h < 11) return { id: "morning",   label: "Morning Protocol" };
+  if (h >= 11 && h < 15) return { id: "midday",    label: "Midday Build" };
+  if (h >= 15 && h < 18) return { id: "afternoon", label: "Afternoon Output" };
+  if (h >= 18 && h < 22) return { id: "evening",   label: "Evening Review" };
+  return                      { id: "shutdown",  label: "Shutdown" };
+}
+
+function hoursRemaining() {
+  const now = new Date();
+  const end = new Date(now);
+  end.setHours(24, 0, 0, 0);
+  const ms = end - now;
+  const h = Math.floor(ms / 3_600_000);
+  const m = Math.floor((ms % 3_600_000) / 60_000);
+  if (h === 0) return `${m}m left`;
+  return `${h}h ${m}m left`;
+}
+
+/**
+ * Pick the single most important undone thing for right now.
+ * Returns { eyebrow, text, tag, target, sealed }
+ */
+function nextMove() {
+  const day = currentDay();
+  const hour = new Date().getHours();
+  const proof = totalProof();
+  const phase = currentPhase();
+
+  // Day sealed
+  if (proof.pct === 100) {
+    return {
+      eyebrow: "Day Sealed",
+      text: "Day's running clean.",
+      tag: "Tomorrow's the same window. Rest.",
+      target: null,
+      sealed: true
+    };
+  }
+
+  // Late at night — calm tone, push toward shutdown
+  if (phase.id === "shutdown") {
+    const ctrlDone = day.control.items.filter(Boolean).length;
+    if (ctrlDone < day.control.items.length) {
+      return {
+        eyebrow: "Shutdown",
+        text: "Run the shutdown protocol.",
+        tag: "Phone down. Tomorrow needs you whole.",
+        target: "control"
+      };
+    }
+    return {
+      eyebrow: "Shutdown",
+      text: "Phone down. Sleep.",
+      tag: "Tomorrow needs you whole.",
+      target: null
+    };
+  }
+
+  // Morning — eyes / hygiene first
+  if (phase.id === "morning") {
+    const eyesIncomplete = day.eyes.items.slice(0, 4).some(v => !v);
+    if (eyesIncomplete) {
+      return {
+        eyebrow: "Morning Protocol",
+        text: "Run the eyes / start sequence.",
+        tag: "Heavy eyes start the spiral. Reset before the phone.",
+        target: "eyes"
+      };
+    }
+    if (!day.hygiene.items[0] || !day.hygiene.items[2]) {
+      return {
+        eyebrow: "Morning Protocol",
+        text: "Brush. Shower. Reset.",
+        tag: "Clean body before clean output.",
+        target: "hygiene"
+      };
+    }
+    if (!day.output.items[0]) {
+      return {
+        eyebrow: "Right Now",
+        text: "Record your raw video.",
+        tag: "Don't push it to tonight. Morning truth is the cleanest.",
+        target: "output"
+      };
+    }
+  }
+
+  // Midday — meals + study/calls
+  if (phase.id === "midday") {
+    const mealsDone = day.food.meals.filter(m => m.completed).length;
+    if (mealsDone === 0) {
+      return {
+        eyebrow: "Midday",
+        text: "Eat — out of the bedroom.",
+        tag: "Food creates body. Bedroom eating creates collapse.",
+        target: "food"
+      };
+    }
+    const studyKey = STATE.mode === "preLicense" ? "license" : "licensed";
+    const studyDone = STATE.mode === "preLicense"
+      ? day.license.items[0]
+      : day.licensed.items[0];
+    if (!studyDone) {
+      return {
+        eyebrow: "Midday",
+        text: STATE.mode === "preLicense" ? "Study block. One hour minimum." : "Calls block. Phone in hand.",
+        tag: STATE.mode === "preLicense" ? "Study creates license. License creates opportunity." : "Calls create money. Don't research during call blocks.",
+        target: studyKey
+      };
+    }
+    if (!day.output.items[0]) {
+      return {
+        eyebrow: "Right Now",
+        text: "Record your raw video.",
+        tag: "Past noon. Don't let it slide to night.",
+        target: "output"
+      };
+    }
+  }
+
+  // Afternoon — body + walks
+  if (phase.id === "afternoon") {
+    if (!day.output.items[0]) {
+      return {
+        eyebrow: "Right Now",
+        text: "Record your raw video.",
+        tag: "Light's still good. Take the phone out and talk.",
+        target: "output"
+      };
+    }
+    if (!day.body.items[0]) {
+      return {
+        eyebrow: "Afternoon",
+        text: "Lift today.",
+        tag: "Show up before motivation does. Body creates frame.",
+        target: "body"
+      };
+    }
+    const walksDone = day.walks.walks.filter(w => w.completed).length;
+    if (walksDone < STATE.settings.walksTarget) {
+      return {
+        eyebrow: "Afternoon",
+        text: "Take a walk.",
+        tag: "Walk instead of scroll. Phone optional.",
+        target: "walks"
+      };
+    }
+  }
+
+  // Evening — review + control
+  if (phase.id === "evening") {
+    if (!day.output.items[0]) {
+      return {
+        eyebrow: "Last Window",
+        text: "Record your raw video — now.",
+        tag: "If it doesn't happen tonight, it didn't happen.",
+        target: "output"
+      };
+    }
+    const ctrlDone = day.control.items.filter(Boolean).length;
+    if (ctrlDone < 4) {
+      return {
+        eyebrow: "Evening Review",
+        text: "Run the shutdown sequence.",
+        tag: "Clean one surface. Close the day.",
+        target: "control"
+      };
+    }
+    if (!day.dailyMission.completed && day.dailyMission.text) {
+      return {
+        eyebrow: "Evening Review",
+        text: "Close out today's mission.",
+        tag: day.dailyMission.text,
+        target: null
+      };
+    }
+  }
+
+  // Default — pick first stone with undone items (excluding output if REC-only undone, since REC has its own card)
+  for (const stone of STONES) {
+    const c = stoneCounts(stone.id);
+    if (c.done < c.total) {
+      const remaining = c.total - c.done;
+      return {
+        eyebrow: "Next Move",
+        text: `${stone.title} — ${remaining} item${remaining === 1 ? '' : 's'} remaining.`,
+        tag: stone.purpose,
+        target: stone.id
+      };
+    }
+  }
+
+  // All stones complete but pct < 100 (e.g. some stones empty) — fallback
+  return {
+    eyebrow: "Day Sealed",
+    text: "Day's running clean.",
+    tag: "Tomorrow's the same window. Rest.",
+    target: null,
+    sealed: true
+  };
+}
+
+// Track if we already saw 100% to fire one-shot ripple
+let _lastSealedState = false;
+
+// ============================================================
+// MOTION HELPERS — number tween, sliding pills
+// ============================================================
+
+/** Tween a number on an element from current displayed value to target. */
+function tweenNumber(el, to, duration) {
+  if (!el) return;
+  const from = parseFloat(el.dataset.curVal ?? el.textContent) || 0;
+  if (from === to) { el.textContent = to; el.dataset.curVal = to; return; }
+  duration = duration || 600;
+  const start = performance.now();
+  cancelAnimationFrame(el._tweenRaf || 0);
+  function frame(now) {
+    const t = Math.min(1, (now - start) / duration);
+    // ease-out cubic
+    const eased = 1 - Math.pow(1 - t, 3);
+    const v = from + (to - from) * eased;
+    el.textContent = Math.round(v);
+    if (t < 1) {
+      el._tweenRaf = requestAnimationFrame(frame);
+    } else {
+      el.textContent = to;
+      el.dataset.curVal = to;
+    }
+  }
+  el._tweenRaf = requestAnimationFrame(frame);
+}
+
+/** Position the sliding pill under the active nav button. */
+function positionNavPill() {
+  const pill = document.getElementById("navPill");
+  const active = document.querySelector(".bottom-nav-inner .nav-btn.active");
+  if (!pill || !active) return;
+  pill.style.transform = `translateX(${active.offsetLeft}px)`;
+  pill.style.width = `${active.offsetWidth}px`;
+  // ready state — first call should snap; subsequent calls slide
+  if (!pill.classList.contains("ready")) {
+    // disable transition for first paint
+    pill.style.transition = "none";
+    requestAnimationFrame(() => {
+      pill.style.transition = "";
+      pill.classList.add("ready");
+    });
+  }
+}
+
+/** Inject and position seg-pill into each .segmented group. */
+function positionAllSegmentedPills(scope) {
+  scope = scope || document;
+  const groups = scope.querySelectorAll(".segmented");
+  groups.forEach(group => {
+    let pill = group.querySelector(".seg-pill");
+    if (!pill) {
+      pill = document.createElement("div");
+      pill.className = "seg-pill";
+      group.insertBefore(pill, group.firstChild);
+    }
+    const active = group.querySelector(".seg-btn.active");
+    if (!active) return;
+    // Use offsets relative to group
+    const left = active.offsetLeft;
+    const w = active.offsetWidth;
+    pill.style.transform = `translateX(${left}px)`;
+    pill.style.width = `${w}px`;
+    if (!pill.classList.contains("ready")) {
+      pill.style.transition = "none";
+      requestAnimationFrame(() => {
+        pill.style.transition = "";
+        pill.classList.add("ready");
+      });
+    }
+  });
+}
+
+
+
+// ============================================================
+// RENDERING
+// ============================================================
+
+function render() {
+  ensureToday();
+  renderHeader();
+  renderToday();
+  renderBody();
+  renderMoney();
+  renderProof();
+}
+
+// ============================================================
+// LOGO — used in 4 places: splash, top header, app icon, Proof brand mark
+// ============================================================
+const LOGO_SVG = `<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="optGrad" x1="20%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.98)"/>
+      <stop offset="100%" stop-color="rgba(255,255,255,0.55)"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="40" fill="none" stroke="url(#optGrad)" stroke-width="3.4"/>
+  <rect x="32.5" y="32.5" width="35" height="35" rx="7" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="2.6" transform="rotate(45 50 50)"/>
+</svg>`;
+
+function logoElement(opts) {
+  opts = opts || {};
+  const klass = opts.svgClass || "logo-svg";
+  if (STATE.logoDataUrl) {
+    return `<img src="${STATE.logoDataUrl}" alt="Optimal" />`;
+  }
+  return `<div class="${klass}">${LOGO_SVG}</div>`;
+}
+
+function renderHeader() {
+  const today = new Date();
+  document.getElementById("dateText").textContent = fmtDate(today);
+  document.getElementById("dayNum").textContent = `Day ${dayNumber()}`;
+  document.getElementById("modeChip").textContent = STATE.mode === "preLicense" ? "Pre-License" : "Licensed";
+  // logo
+  const mark = document.getElementById("logoMark");
+  mark.innerHTML = logoElement();
+  mark.classList.toggle("has-logo", !!STATE.logoDataUrl);
+  // splash mark — only update if still in DOM and we have an uploaded logo
+  // (the inline pre-paint script already handled the initial swap)
+  const splashMark = document.getElementById("splashMark");
+  if (splashMark && STATE.logoDataUrl && !splashMark.querySelector("img")) {
+    splashMark.innerHTML = logoElement();
+  }
+  // mission
+  const mm = document.getElementById("mainMission");
+  if (mm.textContent !== STATE.mainMission) mm.textContent = STATE.mainMission;
+  // system phrase
+  const phrase = SYSTEM_PHRASES[Math.floor(Math.random() * SYSTEM_PHRASES.length)];
+  document.getElementById("systemPhrase").textContent = phrase;
+}
+
+// ============================================================
+// TODAY VIEW
+// ============================================================
+function renderToday() {
+  const day = currentDay();
+  const total = totalProof();
+  const sealed = total.pct === 100;
+
+  // proof strip
+  tweenNumber(document.getElementById("proofPct"), total.pct, 600);
+  document.getElementById("proofBarFill").style.width = total.pct + "%";
+  const status = proofStatusFor(total.pct);
+  document.getElementById("proofStatusText").textContent = sealed ? "Day Sealed" : status.text;
+  document.getElementById("proofDot").className = "dot " + (sealed ? "good" : status.cls);
+
+  // proof strip sealed state
+  const proofStrip = document.getElementById("proofStrip");
+  proofStrip.classList.toggle("proof--sealed", sealed);
+  if (sealed && !_lastSealedState) {
+    proofStrip.classList.add("proof--just-sealed");
+    setTimeout(() => proofStrip.classList.remove("proof--just-sealed"), 1500);
+    if (window.navigator && navigator.vibrate) navigator.vibrate([8, 60, 12]);
+    // full-screen flash
+    let flash = document.getElementById("sealedFlash");
+    if (!flash) {
+      flash = document.createElement("div");
+      flash.id = "sealedFlash";
+      flash.className = "sealed-flash";
+      document.body.appendChild(flash);
+    }
+    flash.classList.remove("fire");
+    void flash.offsetWidth;
+    flash.classList.add("fire");
+  }
+  _lastSealedState = sealed;
+
+  // phase + hours line under proof status
+  const phase = currentPhase();
+  document.getElementById("proofPhaseLine").textContent = sealed
+    ? "Tomorrow · same window"
+    : phase.label + " · " + hoursRemaining();
+
+  // Right Now card
+  renderRightNow();
+
+  // proof stats
+  const walksDone = day.walks.walks.filter(w => w.completed).length;
+  const mealsDone = day.food.meals.filter(m => m.completed).length;
+  const blocksLabel = STATE.mode === "preLicense" ? "Study" : "Calls";
+  const blocksDone = STATE.mode === "preLicense"
+    ? (day.license.items[0] ? 1 : 0) + (day.license.items[1] ? 1 : 0)
+    : (day.licensed.items[0] ? 1 : 0) + (day.licensed.items[1] ? 1 : 0) + (day.licensed.items[2] ? 1 : 0);
+  const blocksTotal = STATE.mode === "preLicense" ? 2 : 3;
+  const videoDone = day.output.items[0] ? 1 : 0;
+  const stats = [
+    { label: "Walks", val: walksDone, of: STATE.settings.walksTarget },
+    { label: "Meals", val: mealsDone, of: 3 },
+    { label: blocksLabel, val: blocksDone, of: blocksTotal },
+    { label: "Video", val: videoDone, of: 1 }
+  ];
+  document.getElementById("proofStats").innerHTML = stats.map(s => `
+    <div class="proof-stat">
+      <div class="proof-stat-label">${s.label}</div>
+      <div class="proof-stat-value num-tabular">${s.val}<span class="of">/${s.of}</span></div>
+    </div>
+  `).join("");
+
+  // Right Now card — tap to scroll/open the target stone
+  document.getElementById("rightNowCard").addEventListener("click", () => {
+    const card = document.getElementById("rightNowCard");
+    const target = card.dataset.target;
+    if (!target) return;
+    // Make sure Today is the active view
+    if (!document.getElementById("view-today").classList.contains("active")) {
+      showView("today");
+    }
+    // Special-case output → scroll to REC card (it's the priority)
+    if (target === "output" && !currentDay().output.items[0]) {
+      const recCard = document.getElementById("recCard");
+      if (recCard) {
+        recCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        // brief flash
+        recCard.style.transition = "transform 320ms var(--spring)";
+        recCard.style.transform = "scale(1.012)";
+        setTimeout(() => { recCard.style.transform = ""; }, 360);
+      }
+      return;
+    }
+    // Otherwise open the targeted stone and scroll into view
+    const stoneEl = document.querySelector(`.stone[data-id="${target}"]`);
+    if (stoneEl) {
+      stoneEl.classList.add("open");
+      // small delay so the expand animation is visible after scroll lands
+      setTimeout(() => {
+        stoneEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
+  });
+
+  // REC card — daily raw video state
+  renderRecCard();
+
+  // daily mission
+  const dm = document.getElementById("dailyMissionText");
+  if (dm.textContent !== day.dailyMission.text) dm.textContent = day.dailyMission.text;
+  dm.classList.toggle("done", !!day.dailyMission.completed && !!day.dailyMission.text);
+  const dmBtn = document.getElementById("dmCompleteBtn");
+  if (day.dailyMission.completed) {
+    dmBtn.classList.add("done");
+    dmBtn.textContent = "✓ Mission Complete";
+  } else {
+    dmBtn.classList.remove("done");
+    dmBtn.textContent = "Mark Complete";
+  }
+
+  // stones
+  renderStones();
+}
+
+function renderRightNow() {
+  const card = document.getElementById("rightNowCard");
+  if (!card) return;
+  const move = nextMove();
+  card.classList.toggle("right-now--sealed", !!move.sealed);
+  document.getElementById("rnEyebrow").textContent = move.eyebrow;
+  document.getElementById("rnText").textContent = move.text;
+  const tag = document.getElementById("rnTag");
+  tag.textContent = move.tag || "";
+  tag.style.display = move.tag ? "" : "none";
+  // store target on card for click handler
+  card.dataset.target = move.target || "";
+  card.style.cursor = move.sealed || !move.target ? "default" : "pointer";
+}
+
+function renderRecCard() {
+  const day = currentDay();
+  const card = document.getElementById("recCard");
+  if (!card) return;
+  const recorded = !!day.output.items[0];
+  card.classList.toggle("rec--done", recorded);
+  // urgency: late in the day and still undone
+  card.classList.toggle("rec--urgent", !recorded && new Date().getHours() >= 18);
+
+  const eyebrow = document.getElementById("recEyebrow");
+  const badge = document.getElementById("recBadge");
+  const title = document.getElementById("recTitle");
+  const meta = document.getElementById("recMeta");
+  const topic = document.getElementById("recTopicInput");
+  const label = document.getElementById("recActionLabel");
+
+  if (recorded) {
+    eyebrow.textContent = "Recorded · Today";
+    badge.textContent = "✓";
+    title.textContent = day.output.videoTitle && day.output.videoTitle.trim()
+      ? day.output.videoTitle
+      : "Raw video logged.";
+    meta.textContent = day.output.videoPlatform && day.output.videoPlatform !== "Not posted yet"
+      ? "Posted to " + day.output.videoPlatform + "."
+      : "Logged. Decide where it goes.";
+    label.textContent = "Undo";
+  } else {
+    eyebrow.textContent = "Required · Daily Raw Video";
+    badge.textContent = "REC";
+    title.textContent = "One raw video — record it.";
+    meta.textContent = "No edits. No retakes. Just truth, on camera.";
+    label.textContent = "Mark Recorded";
+  }
+  // sync topic input only if not focused (avoid disrupting typing)
+  if (document.activeElement !== topic) {
+    topic.value = day.output.videoTitle || "";
+  }
+}
+
+function renderStones() {
+  const container = document.getElementById("stonesContainer");
+  const openSet = new Set(Array.from(container.querySelectorAll(".stone.open")).map(el => el.dataset.id));
+  container.innerHTML = STONES.map(stone => renderStone(stone, openSet.has(stone.id))).join("");
+  // position sliding pills under active segments
+  requestAnimationFrame(() => positionAllSegmentedPills(container));
+  // wire up
+  container.querySelectorAll(".stone-head").forEach(h => {
+    h.addEventListener("click", () => {
+      const stone = h.closest(".stone");
+      stone.classList.toggle("open");
+      if (window.navigator && navigator.vibrate) navigator.vibrate(6);
+    });
+  });
+  wireStoneInteractions();
+}
+
+function renderStone(stone, isOpen) {
+  const c = stoneCounts(stone.id);
+  const pct = c.total === 0 ? 0 : Math.round((c.done / c.total) * 100);
+  const cls = pct === 100 ? "complete" : (pct < 30 ? "warn" : "");
+  return `
+    <div class="stone ${cls} ${isOpen ? 'open' : ''}" data-id="${stone.id}">
+      <div class="stone-head">
+        <div class="stone-num">${stone.num}</div>
+        <div class="stone-titles">
+          <div class="stone-title">${stone.title}</div>
+          <div class="stone-purpose">${stone.purpose}</div>
+        </div>
+        <div class="stone-meta">
+          <div class="stone-progress">${c.done}/${c.total}</div>
+          <svg class="stone-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 6l6 6-6 6"/>
+          </svg>
+        </div>
+      </div>
+      <div class="stone-body">
+        <div class="stone-inner">
+          ${renderStoneBody(stone)}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function renderStoneBody(stone) {
+  switch (stone.id) {
+    case "eyes": return renderEyesBody();
+    case "hygiene": return renderHygieneBody();
+    case "food": return renderFoodBody();
+    case "walks": return renderWalksBody();
+    case "body": return renderBodyStoneBody();
+    case "license": return renderLicenseBody();
+    case "output": return renderOutputBody();
+    case "control": return renderControlBody();
+  }
+  return "";
+}
+
+function checkList(items, statePath, idx0Items) {
+  // items: array of strings, idx0Items: array of booleans
+  return `
+    <div class="check-list">
+      ${items.map((label, i) => `
+        <div class="check-row ${idx0Items[i] ? 'done' : ''}" data-toggle="${statePath}:${i}">
+          <div class="check-box"></div>
+          <div class="check-label">${label}</div>
+        </div>
+      `).join("")}
+    </div>
+  `;
+}
+
+function renderEyesBody() {
+  const day = currentDay();
+  const stone = STONES.find(s => s.id === "eyes");
+  const showRescue = day.eyes.eyeStatus === "Heavy" || day.eyes.eyeStatus === "Bad";
+  return `
+    ${checkList(stone.items, "eyes.items", day.eyes.items)}
+    <div class="sub-label">Eye Status</div>
+    <div class="segmented" data-seg="eyes.eyeStatus">
+      ${["Clear","Heavy","Bad"].map(s => `
+        <button class="seg-btn ${day.eyes.eyeStatus === s ? 'active' : ''}" data-val="${s}">${s}</button>
+      `).join("")}
+    </div>
+    ${showRescue ? `
+      <div class="sub-label">Rescue</div>
+      <div class="helper">
+        Wet rag · Walk · No phone for 15 min · Water · Window or outside light
+      </div>
+    ` : ""}
+    <div class="sub-label">Notes</div>
+    <textarea data-input="eyes.notes" placeholder="Optional">${day.eyes.notes || ""}</textarea>
+    <div class="micro-copy">${stone.micro}</div>
+  `;
+}
+
+function renderHygieneBody() {
+  const day = currentDay();
+  const stone = STONES.find(s => s.id === "hygiene");
+  const sh = shaveStatus();
+  return `
+    ${checkList(stone.items, "hygiene.items", day.hygiene.items)}
+    <div class="sub-label">Shave Tracker</div>
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="tag ${sh.tag}">${sh.text}</span>
+      <button class="ghost-btn" data-action="markShaved">Shaved Today</button>
+    </div>
+    <div class="micro-copy">${stone.micro}</div>
+  `;
+}
+
+function renderFoodBody() {
+  const day = currentDay();
+  const stone = STONES.find(s => s.id === "food");
+  const labels = ["Weight logged","Calories hit","Protein hit","Ate outside bedroom","New food / variation"];
+  return `
+    <div class="field-row">
+      <div class="field">
+        <div class="field-label">Weight (lb)</div>
+        <input type="number" data-input="food.weight" value="${day.food.weight ?? ''}" placeholder="${STATE.profile.weight}">
+      </div>
+      <div class="field">
+        <div class="field-label">Calories</div>
+        <input type="number" data-input="food.calories" value="${day.food.calories || ''}" placeholder="${STATE.settings.caloriesTarget}">
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <div class="field-label">Protein (g)</div>
+        <input type="number" data-input="food.protein" value="${day.food.protein || ''}" placeholder="${STATE.settings.proteinTarget}">
+      </div>
+      <div class="field">
+        <div class="field-label">Target</div>
+        <input type="text" value="${STATE.settings.caloriesTarget} cal · ${STATE.settings.proteinTarget}g" disabled style="opacity:0.5">
+      </div>
+    </div>
+    <div class="sub-label">Meals (No bedroom eating)</div>
+    ${day.food.meals.map((meal, i) => `
+      <div class="mini-row">
+        <div class="check-box ${meal.completed ? '' : ''}" data-toggle="food.meals.${i}.completed" style="${meal.completed ? 'background:var(--t-1);border-color:var(--t-1)' : ''}">
+          ${meal.completed ? `<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:10px;height:10px"><path d="M5 13l4 4L19 7"/></svg>` : ''}
+        </div>
+        <div class="mini-label">Meal ${i+1}</div>
+        <select data-input="food.meals.${i}.location">
+          <option value="">Where?</option>
+          ${MEAL_LOCATIONS.map(l => `<option ${meal.location === l ? 'selected' : ''}>${l}</option>`).join("")}
+        </select>
+      </div>
+    `).join("")}
+    <div class="sub-label">Daily checks</div>
+    ${checkList(labels, "food.items", day.food.items)}
+    <div class="micro-copy">${stone.micro} Do not let the bulk collapse.</div>
+  `;
+}
+
+function renderWalksBody() {
+  const day = currentDay();
+  const stone = STONES.find(s => s.id === "walks");
+  return `
+    <div class="sub-label">Walks · Target ${STATE.settings.walksTarget}</div>
+    ${day.walks.walks.map((w, i) => `
+      <div class="mini-row">
+        <div class="check-box" data-toggle="walks.walks.${i}.completed" style="${w.completed ? 'background:var(--t-1);border-color:var(--t-1)' : ''}">
+          ${w.completed ? `<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:10px;height:10px"><path d="M5 13l4 4L19 7"/></svg>` : ''}
+        </div>
+        <div class="mini-label">Walk ${i+1}</div>
+        <select data-input="walks.walks.${i}.type">
+          ${WALK_TYPES.map(t => `<option ${w.type === t ? 'selected' : ''}>${t}</option>`).join("")}
+        </select>
+        <select data-input="walks.walks.${i}.duration" style="max-width:80px">
+          ${WALK_DURATIONS.map(d => `<option ${w.duration === d ? 'selected' : ''}>${d}</option>`).join("")}
+        </select>
+      </div>
+    `).join("")}
+    <button class="ghost-btn full" data-action="addWalk" style="margin-top:8px">+ Add Walk</button>
+    <div class="micro-copy">${stone.micro}</div>
+  `;
+}
+
+function renderBodyStoneBody() {
+  const day = currentDay();
+  const stone = STONES.find(s => s.id === "body");
+  const w = workoutForToday();
+  return `
+    <div class="sub-label">Today · Day ${w.idx + 1} · ${w.title}</div>
+    <div style="font-family:var(--serif);font-size:22px;letter-spacing:-0.01em;margin-bottom:4px">${w.title}</div>
+    <div style="font-size:12px;color:var(--t-3);margin-bottom:12px">${w.subtitle}</div>
+    <div class="workout-list">
+      ${w.lifts.map((lift, i) => {
+        const done = (day.body.liftsDone || []).includes(i);
+        return `
+          <div class="workout-item ${done ? 'done' : ''}" data-toggle="body.liftsDone:${i}">
+            <div class="check-box" style="${done ? 'background:var(--t-1);border-color:var(--t-1)' : ''}">
+              ${done ? `<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:10px;height:10px"><path d="M5 13l4 4L19 7"/></svg>` : ''}
+            </div>
+            <div class="lift-name">${lift[0]}</div>
+            <div class="lift-sets">${lift[1]}</div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+    <div class="sub-label">Novelty Slot</div>
+    <input type="text" data-input="body.noveltyText" value="${day.body.noveltyText || ''}" placeholder="${w.novelty[0] || 'Add one new variation'}" />
+    ${w.novelty.length ? `<div class="helper" style="margin-top:8px">Ideas: ${w.novelty.slice(0, 4).join(" · ")}</div>` : ''}
+    <div class="sub-label">Daily checks</div>
+    ${checkList(stone.items, "body.items", day.body.items)}
+    <div class="micro-copy">${stone.micro}</div>
+  `;
+}
+
+function renderLicenseBody() {
+  const day = currentDay();
+  const stone = STONES.find(s => s.id === "license");
+  if (STATE.mode === "preLicense") {
+    return `
+      ${checkList(PRE_LICENSE_ITEMS, "license.items", day.license.items)}
+      <div class="field-row">
+        <div class="field">
+          <div class="field-label">Cash</div>
+          <input type="number" data-input="profile.cash" value="${STATE.profile.cash}" />
+        </div>
+        <div class="field">
+          <div class="field-label">Spent today</div>
+          <input type="number" data-input="license.moneySpent" value="${day.license.moneySpent || ''}" placeholder="0" />
+        </div>
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <div class="field-label">Practice score</div>
+          <input type="number" data-input="profile.practiceScore" value="${STATE.profile.practiceScore ?? ''}" placeholder="—" />
+        </div>
+        <div class="field">
+          <div class="field-label">Exam scheduled</div>
+          <select data-input="profile.examScheduled">
+            <option value="false" ${!STATE.profile.examScheduled ? 'selected' : ''}>Not yet</option>
+            <option value="true" ${STATE.profile.examScheduled ? 'selected' : ''}>Yes</option>
+          </select>
+        </div>
+      </div>
+      <div class="sub-label">Weak topics</div>
+      <textarea data-input="profile.weakTopics" placeholder="Topics to drill">${STATE.profile.weakTopics || ''}</textarea>
+      <div class="sub-label">Agency / IMO shortlist</div>
+      <textarea data-input="profile.agencyShortlist" placeholder="Names, notes, tradeoffs">${STATE.profile.agencyShortlist || ''}</textarea>
+      <div class="micro-copy">${stone.micro} · Protect cash. Do not drift.</div>
+    `;
+  }
+  // Licensed mode
+  return `
+    ${checkList(LICENSED_ITEMS, "licensed.items", day.licensed.items)}
+    <div class="sub-label">Activity</div>
+    <div class="field-row">
+      <div class="field"><div class="field-label">Calls</div><input type="number" data-input="licensed.calls" value="${day.licensed.calls || ''}" placeholder="0" /></div>
+      <div class="field"><div class="field-label">Conversations</div><input type="number" data-input="licensed.conversations" value="${day.licensed.conversations || ''}" placeholder="0" /></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><div class="field-label">Appointments</div><input type="number" data-input="licensed.appointments" value="${day.licensed.appointments || ''}" placeholder="0" /></div>
+      <div class="field"><div class="field-label">Applications</div><input type="number" data-input="licensed.applications" value="${day.licensed.applications || ''}" placeholder="0" /></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><div class="field-label">Sales</div><input type="number" data-input="licensed.sales" value="${day.licensed.sales || ''}" placeholder="0" /></div>
+      <div class="field"><div class="field-label">Premium ($)</div><input type="number" data-input="licensed.premium" value="${day.licensed.premium || ''}" placeholder="0" /></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><div class="field-label">Est. commission</div><input type="number" data-input="licensed.commission" value="${day.licensed.commission || ''}" placeholder="0" /></div>
+      <div class="field"><div class="field-label">Lead source</div><input type="text" data-input="licensed.leadSource" value="${day.licensed.leadSource || ''}" placeholder="—" /></div>
+    </div>
+    <div class="sub-label">Notes / chargeback risk</div>
+    <textarea data-input="licensed.notes" placeholder="Anything to flag">${day.licensed.notes || ''}</textarea>
+    <div class="micro-copy">Calls create money. Do not research during call blocks.</div>
+  `;
+}
+
+function renderOutputBody() {
+  const day = currentDay();
+  const stone = STONES.find(s => s.id === "output");
+  const due = playlistDue();
+  const weekIdx = Math.floor((dayNumber() - 1) / 7) % BUSINESS_WEEKS.length;
+  const weekModel = BUSINESS_WEEKS[weekIdx];
+  return `
+    <div class="sub-label">Raw Video · Daily minimum 1</div>
+    <div class="field">
+      <div class="field-label">Topic / title</div>
+      <input type="text" data-input="output.videoTitle" value="${day.output.videoTitle || ''}" placeholder="What's the raw thought?" />
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <div class="field-label">Recorded where</div>
+        <select data-input="output.videoLocation">
+          ${VIDEO_LOCATIONS.map(l => `<option ${day.output.videoLocation === l ? 'selected' : ''}>${l}</option>`).join("")}
+        </select>
+      </div>
+      <div class="field">
+        <div class="field-label">Posted to</div>
+        <select data-input="output.videoPlatform">
+          ${VIDEO_PLATFORMS.map(p => `<option ${day.output.videoPlatform === p ? 'selected' : ''}>${p}</option>`).join("")}
+        </select>
+      </div>
+    </div>
+    <div class="sub-label">Notes</div>
+    <textarea data-input="output.videoNotes" placeholder="Optional">${day.output.videoNotes || ''}</textarea>
+
+    <div class="sub-label">Content Ideas</div>
+    <textarea data-input="output.contentIdeas" placeholder="3 ideas — short and raw">${day.output.contentIdeas || ''}</textarea>
+
+    <div class="sub-label">Playlist Ritual <span class="tag ${due ? 'due' : 'ok'}" style="margin-left:6px">${due ? 'Due today' : 'Not due'}</span></div>
+    ${due ? `
+      <div class="check-list">
+        ${[
+          ["Created new playlist", "created"],
+          ["Added 5+ songs", "songs"],
+          ["Changed cover / name", "cover"],
+          ["Wrote description", "description"],
+          ["Matched mood / mission", "mood"]
+        ].map(([label, key]) => `
+          <div class="check-row ${day.output.playlist[key] ? 'done' : ''}" data-toggle="output.playlist.${key}">
+            <div class="check-box"></div>
+            <div class="check-label">${label}</div>
+          </div>
+        `).join("")}
+      </div>
+      <button class="ghost-btn" data-action="markPlaylistDone" style="margin-top:8px">Mark Playlist Complete</button>
+    ` : `<div class="helper">Next playlist due in ${STATE.settings.playlistEvery - dayDiff(todayKey(), STATE.lastPlaylistDate)} day(s).</div>`}
+
+    <div class="sub-label">Business Model · Week focus: ${weekModel}</div>
+    <textarea data-input="output.businessNotes" placeholder="3 things learned this week">${day.output.businessNotes || ''}</textarea>
+
+    <div class="sub-label">Daily checks</div>
+    ${checkList(stone.items, "output.items", day.output.items)}
+
+    <div class="micro-copy">${stone.micro} · One video minimum.</div>
+  `;
+}
+
+function renderControlBody() {
+  const day = currentDay();
+  const stone = STONES.find(s => s.id === "control");
+  return `
+    ${checkList(stone.items, "control.items", day.control.items)}
+    <div class="micro-copy">${stone.micro} · Protect tomorrow.</div>
+  `;
+}
+
+// ============================================================
+// INTERACTION WIRING
+// ============================================================
+function wireStoneInteractions() {
+  const c = document.getElementById("stonesContainer");
+
+  // toggles (covers checkboxes, lifts, etc.)
+  c.querySelectorAll("[data-toggle]").forEach(el => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const path = el.dataset.toggle;
+      // body lifts use membership-array semantics, handled separately
+      if (path.startsWith("body.liftsDone:")) {
+        const idx = Number(path.split(":")[1]);
+        const day = currentDay();
+        if (!day.body.liftsDone) day.body.liftsDone = [];
+        const i = day.body.liftsDone.indexOf(idx);
+        if (i >= 0) day.body.liftsDone.splice(i, 1);
+        else day.body.liftsDone.push(idx);
+      } else {
+        toggleByPath(path);
+      }
+      if (window.navigator && navigator.vibrate) navigator.vibrate(5);
+      saveState();
+      renderStones();
+      renderToday(); // updates proof strip + daily mission
+    });
+  });
+
+  // segmented
+  c.querySelectorAll("[data-seg]").forEach(seg => {
+    const path = seg.dataset.seg;
+    seg.querySelectorAll(".seg-btn").forEach(b => {
+      b.addEventListener("click", (e) => {
+        e.stopPropagation();
+        setByPath(path, b.dataset.val);
+        // immediately update active classes so the pill positioner sees the new state
+        seg.querySelectorAll(".seg-btn").forEach(x => x.classList.toggle("active", x === b));
+        positionAllSegmentedPills(seg.parentElement);
+        if (window.navigator && navigator.vibrate) navigator.vibrate(4);
+        saveState();
+        renderStones();
+      });
+    });
+  });
+
+  // text inputs / selects / textareas — save silently without DOM rebuild
+  c.querySelectorAll("[data-input]").forEach(el => {
+    const path = el.dataset.input;
+    const save = () => {
+      let v = el.value;
+      if (el.type === "number") v = v === "" ? null : Number(v);
+      if (v === "true") v = true;
+      else if (v === "false") v = false;
+      setByPath(path, v);
+      saveState();
+    };
+    const tag = el.tagName;
+    if (tag === "SELECT" || el.type === "number" || el.type === "date" || el.type === "time") {
+      el.addEventListener("change", save);
+    } else {
+      // text inputs / textareas — save on input, no re-render to preserve cursor
+      el.addEventListener("input", save);
+    }
+    el.addEventListener("click", (e) => e.stopPropagation());
+  });
+
+  // actions
+  c.querySelectorAll("[data-action]").forEach(b => {
+    b.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const a = b.dataset.action;
+      if (a === "markShaved") {
+        STATE.lastShavedDate = todayKey();
+        saveState();
+        renderStones();
+      }
+      if (a === "markPlaylistDone") {
+        STATE.lastPlaylistDate = todayKey();
+        saveState();
+        renderStones();
+      }
+      if (a === "addWalk") {
+        const day = currentDay();
+        day.walks.walks.push({ completed: false, type: "Reset walk", duration: "10 min" });
+        saveState();
+        renderStones();
+        renderToday();
+      }
+    });
+  });
+}
+
+// path: "eyes.items:3" or "eyes.eyeStatus" or "food.meals.0.completed"
+function toggleByPath(path) {
+  const day = currentDay();
+  if (path.includes(":")) {
+    const [obj, idx] = path.split(":");
+    const arr = getByObjPath(day, obj);
+    const i = Number(idx);
+    arr[i] = !arr[i];
+    return;
+  }
+  // for body.liftsDone (toggle membership)
+  if (path.startsWith("body.liftsDone")) {
+    // not used; uses ":" form
+  }
+  // boolean toggle
+  const cur = getByObjPath(day, path);
+  setByPath(path, !cur);
+}
+
+function setByPath(path, value) {
+  const day = currentDay();
+  // some paths target STATE root (profile.*, settings.*)
+  if (path.startsWith("profile.")) {
+    const key = path.split(".")[1];
+    STATE.profile[key] = value;
+    return;
+  }
+  if (path.startsWith("settings.")) {
+    const key = path.split(".")[1];
+    STATE.settings[key] = value;
+    return;
+  }
+  setByObjPath(day, path, value);
+}
+
+function getByObjPath(obj, path) {
+  return path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
+}
+function setByObjPath(obj, path, value) {
+  const keys = path.split(".");
+  let o = obj;
+  for (let i = 0; i < keys.length - 1; i++) {
+    if (!(keys[i] in o)) o[keys[i]] = {};
+    o = o[keys[i]];
+  }
+  o[keys[keys.length - 1]] = value;
+}
+
+// special handling moved into wireStoneInteractions; no global handler needed
+
+// ============================================================
+// BODY VIEW
+// ============================================================
+function renderBody() {
+  const day = currentDay();
+  const w = workoutForToday();
+  const liftsTotal = w.lifts.length;
+  const liftsDone = (day.body.liftsDone || []).length;
+  const walksDone = day.walks.walks.filter(x => x.completed).length;
+  const mealsDone = day.food.meals.filter(m => m.completed).length;
+
+  document.getElementById("bodyViewContent").innerHTML = `
+    <div class="panel">
+      <div class="panel-title">Today's Workout</div>
+      <div style="font-family:var(--serif);font-size:30px;letter-spacing:-0.015em;line-height:1;margin-bottom:4px">${w.title}</div>
+      <div style="font-size:12px;color:var(--t-3);margin-bottom:14px">Day ${w.idx + 1} · ${w.subtitle}</div>
+      <div class="workout-list">
+        ${w.lifts.map((lift, i) => {
+          const done = (day.body.liftsDone || []).includes(i);
+          return `
+            <div class="workout-item ${done ? 'done' : ''}" data-body-toggle="${i}">
+              <div class="check-box" style="${done ? 'background:var(--t-1);border-color:var(--t-1)' : ''}">
+                ${done ? `<svg viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" style="width:10px;height:10px"><path d="M5 13l4 4L19 7"/></svg>` : ''}
+              </div>
+              <div class="lift-name">${lift[0]}</div>
+              <div class="lift-sets">${lift[1]}</div>
+            </div>
+          `;
+        }).join("")}
+      </div>
+      <div class="progress-line"><div class="progress-line-fill" style="width:${liftsTotal === 0 ? 0 : (liftsDone/liftsTotal)*100}%"></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Novelty Slot</div>
+      <input type="text" id="bodyNovelty" value="${day.body.noveltyText || ''}" placeholder="${w.novelty[0] || 'Add one new variation'}" />
+      ${w.novelty.length ? `<div class="helper" style="margin-top:10px">${w.novelty.slice(0, 4).join(" · ")}</div>` : ''}
+    </div>
+
+    <div class="stat-grid">
+      <div class="stat-tile">
+        <div class="stat-tile-label">Weight</div>
+        <div class="stat-tile-value">${day.food.weight ?? STATE.profile.weight}<span class="unit">lb</span></div>
+        <div class="helper" style="margin-top:6px">Goal · ${STATE.profile.weightGoal} lb</div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-tile-label">Calories</div>
+        <div class="stat-tile-value">${day.food.calories || 0}<span class="unit">/ ${STATE.settings.caloriesTarget}</span></div>
+        <div class="progress-line"><div class="progress-line-fill" style="width:${Math.min(100, ((day.food.calories || 0)/STATE.settings.caloriesTarget)*100)}%"></div></div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-tile-label">Protein</div>
+        <div class="stat-tile-value">${day.food.protein || 0}<span class="unit">/ ${STATE.settings.proteinTarget}g</span></div>
+        <div class="progress-line"><div class="progress-line-fill" style="width:${Math.min(100, ((day.food.protein || 0)/STATE.settings.proteinTarget)*100)}%"></div></div>
+      </div>
+      <div class="stat-tile">
+        <div class="stat-tile-label">Walks · Meals</div>
+        <div class="stat-tile-value">${walksDone}/${STATE.settings.walksTarget}<span class="unit"> · ${mealsDone}/3</span></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Recovery</div>
+      ${checkList(STONES.find(s => s.id === "body").items, "body.items", day.body.items).replace('class="check-list"','class="check-list" id="bodyRecoveryList"')}
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Recent Weight</div>
+      ${renderWeightTrend()}
+    </div>
+  `;
+
+  // wire
+  document.querySelectorAll("[data-body-toggle]").forEach(el => {
+    el.addEventListener("click", () => {
+      const idx = Number(el.dataset.bodyToggle);
+      if (!day.body.liftsDone) day.body.liftsDone = [];
+      const i = day.body.liftsDone.indexOf(idx);
+      if (i >= 0) day.body.liftsDone.splice(i, 1);
+      else day.body.liftsDone.push(idx);
+      saveState();
+      renderBody();
+      renderToday();
+    });
+  });
+  const nov = document.getElementById("bodyNovelty");
+  if (nov) nov.addEventListener("input", () => { day.body.noveltyText = nov.value; saveState(); });
+  const rl = document.getElementById("bodyRecoveryList");
+  if (rl) {
+    rl.querySelectorAll("[data-toggle]").forEach(el => {
+      el.addEventListener("click", () => {
+        const path = el.dataset.toggle;
+        toggleByPath(path);
+        saveState();
+        renderBody();
+        renderToday();
+      });
+    });
+  }
+}
+
+function renderWeightTrend() {
+  const keys = Object.keys(STATE.days).sort().slice(-7);
+  const rows = keys.map(k => {
+    const d = STATE.days[k];
+    const w = d.food.weight;
+    return `<div class="streak-row"><div class="streak-name">${k}</div><div class="streak-value">${w != null ? w + ' lb' : '—'}</div></div>`;
+  });
+  if (!rows.length) return `<div class="helper">No weight logged yet.</div>`;
+  return rows.join("");
+}
+
+// ============================================================
+// MONEY VIEW
+// ============================================================
+function renderMoney() {
+  const day = currentDay();
+  const movePct = Math.min(100, (STATE.profile.moneySaved / STATE.settings.moveFundGoal) * 100);
+
+  const preLicenseHTML = `
+    <div class="panel">
+      <div class="panel-title">License Progress</div>
+      ${checkList(PRE_LICENSE_ITEMS, "license.items", day.license.items).replace('class="check-list"','class="check-list" id="moneyLicenseList"')}
+    </div>
+    <div class="panel">
+      <div class="panel-title">Practice & Topics</div>
+      <div class="field-row">
+        <div class="field"><div class="field-label">Practice score</div><input type="number" id="m_practice" value="${STATE.profile.practiceScore ?? ''}" placeholder="—" /></div>
+        <div class="field"><div class="field-label">Exam scheduled</div>
+          <select id="m_exam">
+            <option value="false" ${!STATE.profile.examScheduled ? 'selected' : ''}>Not yet</option>
+            <option value="true" ${STATE.profile.examScheduled ? 'selected' : ''}>Yes</option>
+          </select>
+        </div>
+      </div>
+      <div class="sub-label">Weak topics</div>
+      <textarea id="m_weak" placeholder="What needs drilling">${STATE.profile.weakTopics || ''}</textarea>
+      <div class="sub-label">Agency / IMO shortlist</div>
+      <textarea id="m_agency" placeholder="Names, notes, tradeoffs">${STATE.profile.agencyShortlist || ''}</textarea>
+    </div>
+    <div class="micro-copy" style="padding:0 4px">Study creates license. License creates opportunity. Protect cash. Do not drift.</div>
+  `;
+
+  const licensedHTML = `
+    <div class="panel">
+      <div class="panel-title">Call Blocks · 9:00 AM – 6:40 PM</div>
+      ${checkList(LICENSED_ITEMS, "licensed.items", day.licensed.items).replace('class="check-list"','class="check-list" id="moneyLicensedList"')}
+    </div>
+    <div class="panel">
+      <div class="panel-title">Today's Activity</div>
+      <div class="stat-grid">
+        <div class="stat-tile"><div class="stat-tile-label">Calls</div><div class="stat-tile-value">${day.licensed.calls || 0}</div></div>
+        <div class="stat-tile"><div class="stat-tile-label">Conversations</div><div class="stat-tile-value">${day.licensed.conversations || 0}</div></div>
+        <div class="stat-tile"><div class="stat-tile-label">Appts</div><div class="stat-tile-value">${day.licensed.appointments || 0}</div></div>
+        <div class="stat-tile"><div class="stat-tile-label">Apps</div><div class="stat-tile-value">${day.licensed.applications || 0}</div></div>
+        <div class="stat-tile"><div class="stat-tile-label">Sales</div><div class="stat-tile-value">${day.licensed.sales || 0}</div></div>
+        <div class="stat-tile"><div class="stat-tile-label">Premium</div><div class="stat-tile-value">$${day.licensed.premium || 0}</div></div>
+      </div>
+      <div class="sub-label">Est. commission</div>
+      <input type="number" id="m_commission" value="${day.licensed.commission || ''}" placeholder="$" />
+      <div class="sub-label">Notes</div>
+      <textarea id="m_lnotes" placeholder="Lead source, chargeback risk, callbacks">${day.licensed.notes || ''}</textarea>
+    </div>
+    <div class="micro-copy" style="padding:0 4px">Calls create money. Food and walks support calls. Protect the cash engine.</div>
+  `;
+
+  document.getElementById("moneyViewContent").innerHTML = `
+    <div class="panel">
+      <div class="panel-title">Position</div>
+      <div class="stat-grid">
+        <div class="stat-tile">
+          <div class="stat-tile-label">Cash</div>
+          <div class="stat-tile-value">$<span id="m_cash_v">${STATE.profile.cash}</span></div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile-label">Spent today</div>
+          <div class="stat-tile-value">$${day.license.moneySpent || 0}</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile-label">Move fund</div>
+          <div class="stat-tile-value">$${STATE.profile.moneySaved}</div>
+          <div class="progress-line"><div class="progress-line-fill" style="width:${movePct}%"></div></div>
+          <div class="helper" style="margin-top:6px">Goal · $${STATE.settings.moveFundGoal.toLocaleString()}</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-tile-label">Mode</div>
+          <div class="stat-tile-value" style="font-size:18px;line-height:1.2">${STATE.mode === "preLicense" ? "Pre-License" : "Licensed"}</div>
+          <button class="ghost-btn" id="modeSwitchBtn" style="margin-top:10px;width:100%">Switch Mode</button>
+        </div>
+      </div>
+      <div class="hairline"></div>
+      <div class="field-row">
+        <div class="field"><div class="field-label">Update cash</div><input type="number" id="m_cash" value="${STATE.profile.cash}" /></div>
+        <div class="field"><div class="field-label">Update saved</div><input type="number" id="m_saved" value="${STATE.profile.moneySaved}" /></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><div class="field-label">Spent today</div><input type="number" id="m_spent" value="${day.license.moneySpent || ''}" placeholder="0" /></div>
+        <div class="field"><div class="field-label">Move fund goal</div><input type="number" id="m_goal" value="${STATE.settings.moveFundGoal}" /></div>
+      </div>
+    </div>
+
+    ${STATE.mode === "preLicense" ? preLicenseHTML : licensedHTML}
+
+    <div class="panel">
+      <div class="panel-title">Settings</div>
+      <button class="ghost-btn full" id="openSettingsBtn">Open System Settings</button>
+    </div>
+  `;
+
+  // wire
+  const wireInput = (id, fn) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", () => fn(el.value));
+    el.addEventListener("change", () => fn(el.value));
+  };
+  wireInput("m_cash", v => { STATE.profile.cash = Number(v) || 0; saveState(); document.getElementById("m_cash_v").textContent = STATE.profile.cash; });
+  wireInput("m_saved", v => { STATE.profile.moneySaved = Number(v) || 0; saveState(); renderMoney(); });
+  wireInput("m_spent", v => { day.license.moneySpent = Number(v) || 0; saveState(); });
+  wireInput("m_goal", v => { STATE.settings.moveFundGoal = Number(v) || 0; saveState(); renderMoney(); });
+  wireInput("m_practice", v => { STATE.profile.practiceScore = v === "" ? null : Number(v); saveState(); });
+  wireInput("m_exam", v => { STATE.profile.examScheduled = v === "true"; saveState(); });
+  wireInput("m_weak", v => { STATE.profile.weakTopics = v; saveState(); });
+  wireInput("m_agency", v => { STATE.profile.agencyShortlist = v; saveState(); });
+  wireInput("m_commission", v => { day.licensed.commission = Number(v) || 0; saveState(); });
+  wireInput("m_lnotes", v => { day.licensed.notes = v; saveState(); });
+
+  const lic = document.getElementById("moneyLicenseList") || document.getElementById("moneyLicensedList");
+  if (lic) {
+    lic.querySelectorAll("[data-toggle]").forEach(el => {
+      el.addEventListener("click", () => {
+        const path = el.dataset.toggle;
+        toggleByPath(path);
+        saveState();
+        renderMoney();
+        renderToday();
+      });
+    });
+  }
+
+  const ms = document.getElementById("modeSwitchBtn");
+  if (ms) ms.addEventListener("click", switchMode);
+
+  const set = document.getElementById("openSettingsBtn");
+  if (set) set.addEventListener("click", openSettings);
+}
+
+function switchMode() {
+  STATE.mode = STATE.mode === "preLicense" ? "licensed" : "preLicense";
+  saveState();
+  render();
+}
+
+// ============================================================
+// PROOF VIEW (HISTORY / STREAKS)
+// ============================================================
+function renderProof() {
+  const days = Object.keys(STATE.days).sort();
+  const totalDays = days.length;
+
+  // Compute streaks for various flags
+  const streaks = {
+    brushed: streakCount(d => d.hygiene.items[0]),
+    flossed: streakCount(d => d.hygiene.items[1]),
+    showered: streakCount(d => d.hygiene.items[2]),
+    threeWalks: streakCount(d => d.walks.walks.filter(w => w.completed).length >= STATE.settings.walksTarget),
+    threeMeals: streakCount(d => d.food.meals.filter(m => m.completed).length >= 3),
+    caloriesHit: streakCount(d => d.food.items[1]),
+    proteinHit: streakCount(d => d.food.items[2]),
+    workout: streakCount(d => d.body.items[0]),
+    rawVideo: streakCount(d => d.output.items[0]),
+    pornFree: streakCount(d => d.control.items[0]),
+    shortFormControlled: streakCount(d => d.control.items[1]),
+    noBedroomEating: streakCount(d => d.control.items[2]),
+    studyBlock: streakCount(d => STATE.mode === "preLicense" ? d.license.items[0] : d.licensed.items[0])
+  };
+
+  const totals = {
+    postedVideos: days.reduce((acc, k) => acc + (STATE.days[k].output.items[1] ? 1 : 0), 0),
+    threeWalkDays: days.reduce((acc, k) => acc + (STATE.days[k].walks.walks.filter(w => w.completed).length >= STATE.settings.walksTarget ? 1 : 0), 0),
+    rawVideosCount: days.reduce((acc, k) => acc + (STATE.days[k].output.items[0] ? 1 : 0), 0)
+  };
+
+  const playlistStreak = playlistRitualStreak();
+
+  document.getElementById("proofViewContent").innerHTML = `
+    <div class="panel">
+      <div class="panel-title">Total Proof</div>
+      <div class="stat-grid">
+        <div class="stat-tile"><div class="stat-tile-label">Days tracked</div><div class="stat-tile-value">${totalDays}</div></div>
+        <div class="stat-tile"><div class="stat-tile-label">Day number</div><div class="stat-tile-value">${dayNumber()}</div></div>
+        <div class="stat-tile"><div class="stat-tile-label">Raw videos</div><div class="stat-tile-value">${totals.rawVideosCount}</div></div>
+        <div class="stat-tile"><div class="stat-tile-label">Posted videos</div><div class="stat-tile-value">${totals.postedVideos}</div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Streaks · Days in a row</div>
+      ${streakRow("Brushed", streaks.brushed)}
+      ${streakRow("Flossed", streaks.flossed)}
+      ${streakRow("Showered", streaks.showered)}
+      ${streakRow("3 walks", streaks.threeWalks)}
+      ${streakRow("3 meals", streaks.threeMeals)}
+      ${streakRow("Calories hit", streaks.caloriesHit)}
+      ${streakRow("Protein hit", streaks.proteinHit)}
+      ${streakRow("Workout completed", streaks.workout)}
+      ${streakRow("Raw video", streaks.rawVideo)}
+      ${streakRow("Porn-free", streaks.pornFree)}
+      ${streakRow("Short-form controlled", streaks.shortFormControlled)}
+      ${streakRow("No bedroom eating", streaks.noBedroomEating)}
+      ${streakRow(STATE.mode === "preLicense" ? "Study block" : "Call block", streaks.studyBlock)}
+      ${streakRow("Playlist ritual", playlistStreak)}
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Recent Days</div>
+      ${days.slice(-10).reverse().map(k => {
+        const d = STATE.days[k];
+        const tmp = currentDay; // hack
+        const proof = computeDayProof(d);
+        const status = proofStatusFor(proof.pct);
+        return `
+          <div class="streak-row">
+            <div>
+              <div class="streak-name">${k}</div>
+              <div style="font-family:var(--mono);font-size:10px;color:var(--t-3);letter-spacing:0.1em;text-transform:uppercase;margin-top:2px">${status.text}</div>
+            </div>
+            <div class="streak-value big">${proof.pct}%</div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Cash & Weight</div>
+      <div class="stat-grid">
+        <div class="stat-tile"><div class="stat-tile-label">Cash</div><div class="stat-tile-value">$${STATE.profile.cash}</div></div>
+        <div class="stat-tile"><div class="stat-tile-label">Move fund</div><div class="stat-tile-value">$${STATE.profile.moneySaved}</div></div>
+        <div class="stat-tile"><div class="stat-tile-label">Current weight</div><div class="stat-tile-value">${currentDay().food.weight ?? STATE.profile.weight}<span class="unit">lb</span></div></div>
+        <div class="stat-tile"><div class="stat-tile-label">Goal</div><div class="stat-tile-value">${STATE.profile.weightGoal}<span class="unit">lb</span></div></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Reset Today</div>
+      <div class="helper">Clear today's checks (keeps history). Use sparingly.</div>
+      <button class="danger-btn" id="resetDayBtn" style="margin-top:12px">Reset Today's Day</button>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Danger Zone</div>
+      <div class="helper">Erase all Optimal data. Cannot be undone.</div>
+      <button class="danger-btn" id="wipeAllBtn" style="margin-top:12px">Wipe All Data</button>
+    </div>
+
+    <div class="brand-mark" id="proofBrandMark">
+      <div class="brand-mark-inner">${logoElement()}</div>
+      <div class="brand-mark-text">Optimal · Proof System</div>
+    </div>
+  `;
+
+  document.getElementById("resetDayBtn").addEventListener("click", () => {
+    if (confirm("Reset today's day? History stays.")) {
+      STATE.days[todayKey()] = newDay(todayKey());
+      saveState();
+      render();
+    }
+  });
+  document.getElementById("wipeAllBtn").addEventListener("click", () => {
+    if (confirm("Wipe ALL Optimal data?")) {
+      if (confirm("Are you sure? This cannot be undone.")) {
+        localStorage.removeItem(STORAGE_KEY);
+        STATE = defaultState();
+        saveState();
+        render();
+      }
+    }
+  });
+}
+
+function streakRow(name, n) {
+  return `<div class="streak-row"><div class="streak-name">${name}</div><div class="streak-value">${n}d</div></div>`;
+}
+
+function streakCount(predicate) {
+  // count consecutive days backward from today where predicate is true
+  let count = 0;
+  let d = todayKey();
+  while (STATE.days[d]) {
+    try {
+      if (predicate(STATE.days[d])) count++;
+      else break;
+    } catch (e) { break; }
+    // step back one day
+    const prev = new Date(fromKey(d).getTime() - 86400000);
+    d = todayKey(prev);
+  }
+  return count;
+}
+
+function playlistRitualStreak() {
+  // count playlist completions in last N days where ritual was due
+  let n = 0;
+  let last = STATE.lastPlaylistDate;
+  if (!last) return 0;
+  // simple: number of completions tracked (we increment lastPlaylistDate but don't keep history)
+  // instead count from days where output.items[5] true
+  return streakCount(d => d.output.items[5]);
+}
+
+function computeDayProof(day) {
+  let done = 0, total = 0;
+  // re-implement stoneCounts but for arbitrary day
+  const fns = {
+    eyes: () => countItems(day.eyes.items),
+    hygiene: () => countItems(day.hygiene.items),
+    food: () => {
+      const fixed = countItems(day.food.items);
+      const meals = day.food.meals.filter(m => m.completed).length;
+      return { done: fixed.done + meals, total: fixed.total + 3 };
+    },
+    walks: () => ({ done: day.walks.walks.filter(w => w.completed).length, total: STATE.settings.walksTarget }),
+    body: () => countItems(day.body.items),
+    license: () => STATE.mode === "preLicense" ? countItems(day.license.items) : countItems(day.licensed.items),
+    output: () => countItems(day.output.items),
+    control: () => countItems(day.control.items)
+  };
+  STONES.forEach(s => { const c = fns[s.id](); done += c.done; total += c.total; });
+  return { done, total, pct: total === 0 ? 0 : Math.round((done / total) * 100) };
+}
+
+// ============================================================
+// SETTINGS SHEET
+// ============================================================
+function openSettings() {
+  const c = document.getElementById("settingsContent");
+  c.innerHTML = `
+    <div class="setting-row">
+      <div class="setting-label">Mode</div>
+      <select class="setting-input" id="set_mode">
+        <option value="preLicense" ${STATE.mode === "preLicense" ? 'selected' : ''}>Pre-License</option>
+        <option value="licensed" ${STATE.mode === "licensed" ? 'selected' : ''}>Licensed</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <div class="setting-label">Start date</div>
+      <input class="setting-input" type="date" id="set_start" value="${STATE.startDate}" />
+    </div>
+    <div class="setting-row">
+      <div class="setting-label">Wake target</div>
+      <input class="setting-input" type="time" id="set_wake" value="${STATE.settings.wakeTime}" />
+    </div>
+    <div class="setting-row">
+      <div class="setting-label">Walks target</div>
+      <input class="setting-input" type="number" id="set_walks" value="${STATE.settings.walksTarget}" />
+    </div>
+    <div class="setting-row">
+      <div class="setting-label">Calories</div>
+      <input class="setting-input" type="number" id="set_cal" value="${STATE.settings.caloriesTarget}" />
+    </div>
+    <div class="setting-row">
+      <div class="setting-label">Protein (g)</div>
+      <input class="setting-input" type="number" id="set_pro" value="${STATE.settings.proteinTarget}" />
+    </div>
+    <div class="setting-row">
+      <div class="setting-label">Move fund goal</div>
+      <input class="setting-input" type="number" id="set_goal" value="${STATE.settings.moveFundGoal}" />
+    </div>
+    <div class="setting-row">
+      <div class="setting-label">Shave every (days)</div>
+      <input class="setting-input" type="number" id="set_shave" value="${STATE.settings.shaveEvery}" />
+    </div>
+    <div class="setting-row">
+      <div class="setting-label">Playlist every (days)</div>
+      <input class="setting-input" type="number" id="set_pl" value="${STATE.settings.playlistEvery}" />
+    </div>
+    <div class="setting-row">
+      <div class="setting-label">Weight goal (lb)</div>
+      <input class="setting-input" type="number" id="set_wg" value="${STATE.profile.weightGoal}" />
+    </div>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <button class="ghost-btn" id="set_save" style="flex:1">Save</button>
+    </div>
+  `;
+  document.getElementById("settingsBackdrop").classList.add("open");
+  document.getElementById("settingsSheet").classList.add("open");
+
+  document.getElementById("set_save").addEventListener("click", () => {
+    STATE.mode = document.getElementById("set_mode").value;
+    STATE.startDate = document.getElementById("set_start").value || STATE.startDate;
+    STATE.settings.wakeTime = document.getElementById("set_wake").value;
+    STATE.settings.walksTarget = Number(document.getElementById("set_walks").value) || 3;
+    STATE.settings.caloriesTarget = Number(document.getElementById("set_cal").value) || 3000;
+    STATE.settings.proteinTarget = Number(document.getElementById("set_pro").value) || 140;
+    STATE.settings.moveFundGoal = Number(document.getElementById("set_goal").value) || 20000;
+    STATE.settings.shaveEvery = Number(document.getElementById("set_shave").value) || 3;
+    STATE.settings.playlistEvery = Number(document.getElementById("set_pl").value) || 2;
+    STATE.profile.weightGoal = Number(document.getElementById("set_wg").value) || 165;
+    saveState();
+    closeSheet("settings");
+    render();
+  });
+}
+
+function closeSheet(which) {
+  document.getElementById(which + "Backdrop").classList.remove("open");
+  document.getElementById(which + "Sheet").classList.remove("open");
+}
+
+// ============================================================
+// RESET SHEET
+// ============================================================
+function openReset() {
+  const opts = document.getElementById("resetOptions");
+  opts.innerHTML = RESET_OPTIONS.map(o => `
+    <div class="sheet-option">
+      <div class="sheet-option-icon">${o.icon}</div>
+      <div class="sheet-option-text">${o.label}</div>
+    </div>
+  `).join("");
+  // tap to close (and feel like commitment)
+  opts.querySelectorAll(".sheet-option").forEach(el => {
+    el.addEventListener("click", () => {
+      el.style.opacity = "0.5";
+      setTimeout(() => closeSheet("reset"), 220);
+    });
+  });
+  document.getElementById("resetBackdrop").classList.add("open");
+  document.getElementById("resetSheet").classList.add("open");
+}
+
+// ============================================================
+// VIEW SWITCHING
+// ============================================================
+function showView(name) {
+  document.querySelectorAll(".view").forEach(v => {
+    v.classList.remove("active");
+    v.classList.remove("entering");
+  });
+  const view = document.getElementById("view-" + name);
+  view.classList.add("active");
+  // Force reflow so the entering animations restart cleanly on subsequent visits
+  void view.offsetWidth;
+  view.classList.add("entering");
+  setTimeout(() => view.classList.remove("entering"), 1100);
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === name));
+  // refresh target view content
+  if (name === "today") renderToday();
+  else if (name === "body") renderBody();
+  else if (name === "money") renderMoney();
+  else if (name === "proof") renderProof();
+  // scroll to top
+  window.scrollTo({ top: 0, behavior: "instant" });
+  // FAB only on Today
+  document.getElementById("resetFab").style.display = name === "today" ? "grid" : "none";
+  // slide nav pill to active tab
+  positionNavPill();
+}
+
+// ============================================================
+// EVENT WIRING
+// ============================================================
+function wireGlobal() {
+  // mission edits
+  document.getElementById("mainMission").addEventListener("input", (e) => {
+    STATE.mainMission = e.target.textContent;
+    saveState();
+  });
+  document.getElementById("dailyMissionText").addEventListener("input", (e) => {
+    currentDay().dailyMission.text = e.target.textContent;
+    saveState();
+  });
+
+  // daily mission complete
+  document.getElementById("dmCompleteBtn").addEventListener("click", () => {
+    const day = currentDay();
+    day.dailyMission.completed = !day.dailyMission.completed;
+    saveState();
+    if (window.navigator && navigator.vibrate) {
+      navigator.vibrate(day.dailyMission.completed ? [6, 40, 10] : 6);
+    }
+    renderToday();
+  });
+
+  // suggest
+  document.getElementById("dmSuggestBtn").addEventListener("click", () => {
+    const text = SUGGESTED_MISSIONS[Math.floor(Math.random() * SUGGESTED_MISSIONS.length)];
+    currentDay().dailyMission.text = text;
+    saveState();
+    renderToday();
+  });
+
+  // mode chip
+  document.getElementById("modeChip").addEventListener("click", switchMode);
+
+  // logo
+  document.getElementById("logoMark").addEventListener("click", () => {
+    document.getElementById("logoUpload").click();
+  });
+  document.getElementById("logoUpload").addEventListener("change", (e) => {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+      STATE.logoDataUrl = ev.target.result;
+      saveState();
+      renderHeader();
+      // refresh Proof brand mark if it's already rendered
+      const bm = document.getElementById("proofBrandMark");
+      if (bm) {
+        const inner = bm.querySelector(".brand-mark-inner");
+        if (inner) inner.innerHTML = logoElement();
+      }
+    };
+    reader.readAsDataURL(file);
+  });
+
+  // nav
+  document.querySelectorAll(".nav-btn").forEach(b => {
+    b.addEventListener("click", () => showView(b.dataset.view));
+  });
+
+  // reset fab
+  document.getElementById("resetFab").addEventListener("click", openReset);
+  document.getElementById("resetBackdrop").addEventListener("click", () => closeSheet("reset"));
+  document.getElementById("settingsBackdrop").addEventListener("click", () => closeSheet("settings"));
+
+  // Right Now card — tap to scroll/open the target stone
+  document.getElementById("rightNowCard").addEventListener("click", () => {
+    const card = document.getElementById("rightNowCard");
+    const target = card.dataset.target;
+    if (!target) return;
+    // Make sure Today is the active view
+    if (!document.getElementById("view-today").classList.contains("active")) {
+      showView("today");
+    }
+    // Special-case output → scroll to REC card (it's the priority)
+    if (target === "output" && !currentDay().output.items[0]) {
+      const recCard = document.getElementById("recCard");
+      if (recCard) {
+        recCard.scrollIntoView({ behavior: "smooth", block: "center" });
+        // brief flash
+        recCard.style.transition = "transform 320ms var(--spring)";
+        recCard.style.transform = "scale(1.012)";
+        setTimeout(() => { recCard.style.transform = ""; }, 360);
+      }
+      return;
+    }
+    // Otherwise open the targeted stone and scroll into view
+    const stoneEl = document.querySelector(`.stone[data-id="${target}"]`);
+    if (stoneEl) {
+      stoneEl.classList.add("open");
+      // small delay so the expand animation is visible after scroll lands
+      setTimeout(() => {
+        stoneEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+    }
+  });
+
+  // REC card — daily raw video
+  document.getElementById("recActionBtn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    const day = currentDay();
+    day.output.items[0] = !day.output.items[0];
+    saveState();
+    // light haptic on supported devices
+    if (window.navigator && navigator.vibrate) navigator.vibrate(8);
+    renderToday();
+  });
+  // topic input — save silently, do not re-render while typing
+  const recTopic = document.getElementById("recTopicInput");
+  recTopic.addEventListener("input", (e) => {
+    currentDay().output.videoTitle = e.target.value;
+    saveState();
+  });
+  recTopic.addEventListener("blur", () => {
+    // refresh meta lines after edits, but only if recorded
+    if (currentDay().output.items[0]) renderRecCard();
+  });
+}
+
+// ============================================================
+// INIT
+// ============================================================
+function init() {
+  // first run: set startDate to today if state was just defaulted
+  if (!STATE.days[todayKey()]) {
+    if (Object.keys(STATE.days).length === 0) {
+      STATE.startDate = todayKey();
+    }
+  }
+  ensureToday();
+  render();
+  wireGlobal();
+
+  // Trigger entry animations for the initial Today view
+  const todayView = document.getElementById("view-today");
+  todayView.classList.add("entering");
+  setTimeout(() => todayView.classList.remove("entering"), 1100);
+
+  // Initial positioning of sliding pills (after layout settled)
+  requestAnimationFrame(() => {
+    positionNavPill();
+    positionAllSegmentedPills();
+  });
+  // Re-position on viewport resize (rotation, etc.)
+  window.addEventListener("resize", () => {
+    positionNavPill();
+    positionAllSegmentedPills();
+  });
+
+  // Splash — remove from DOM after the fade animation finishes
+  const splash = document.getElementById("splash");
+  if (splash) {
+    // 1750ms hold + 1300ms fade ≈ 3050ms; add buffer
+    setTimeout(() => splash.remove(), 3200);
+  }
+
+  // Live updates — refresh time-aware bits every 60s
+  setInterval(() => {
+    if (!document.getElementById("view-today").classList.contains("active")) return;
+    if (document.hidden) return;
+    // refresh just the time-sensitive elements without touching focused inputs
+    const phase = currentPhase();
+    const total = totalProof();
+    const sealed = total.pct === 100;
+    const phaseLine = document.getElementById("proofPhaseLine");
+    if (phaseLine) {
+      phaseLine.textContent = sealed
+        ? "Tomorrow · same window"
+        : phase.label + " · " + hoursRemaining();
+    }
+    renderRightNow();
+  }, 60_000);
+}
+
+document.addEventListener("DOMContentLoaded", init);
+
+// rotate phrase periodically while on Today view
+setInterval(() => {
+  const visible = document.getElementById("view-today").classList.contains("active");
+  if (!visible) return;
+  const el = document.getElementById("systemPhrase");
+  el.style.opacity = "0";
+  setTimeout(() => {
+    el.textContent = SYSTEM_PHRASES[Math.floor(Math.random() * SYSTEM_PHRASES.length)];
+    el.style.opacity = "1";
+  }, 400);
+}, 12000);
+
+// detect new day on focus / visibility change
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) {
+    if (STATE.lastVisited !== todayKey()) {
+      ensureToday();
+      render();
+    }
+  }
+});
+window.addEventListener("focus", () => {
+  if (STATE.lastVisited !== todayKey()) {
+    ensureToday();
+    render();
+  }
+});
+</script>
+</body>
+</html>
